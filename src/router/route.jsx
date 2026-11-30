@@ -1,0 +1,56 @@
+import { createBrowserRouter } from "react-router";
+import Home from "../Home/home";
+import HiPage from "./hi/hi";
+import AboutUsPage from "../about-us/aboutUsPage";
+import TitlesPage from "../Titles/titlesPage";
+import PopularproductsPage from "../popularProducts/popularProducts";
+import DiscountedProductesPage from "../DiscountedProducts/discountedProducts";
+import NewProductsPage from "../newProducts/newProductsPage";
+import SingleProductPage from "./singleProducts/singleProductPage";
+
+export const router = createBrowserRouter([
+  // each object is a route.
+  {
+    path: "/",
+    element: <Home />,
+  },
+  // {
+  //     // nested route
+  //     path: "/dashboard",
+  //     element:<DashboardLayout/>,
+  //     children: [
+  //         {
+  //             index: true
+  //             element: <profile/>
+  //         }
+  //     ]
+  // }
+  {
+    path: "/product/:id",
+    element: <SingleProductPage />,
+  },
+  {
+    path: "/popular-products",
+    element: <PopularproductsPage />,
+  },
+  {
+    path: "/hi",
+    element: <HiPage />,
+  },
+  {
+    path: "/about-us",
+    element: <AboutUsPage />,
+  },
+  {
+    path: "/categories",
+    element: <TitlesPage />,
+  },
+  {
+    path: "/discounted-products",
+    element: <DiscountedProductesPage />,
+  },
+  {
+    path: "/new-products",
+    element: <NewProductsPage />,
+  },
+]);

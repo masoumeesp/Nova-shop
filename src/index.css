@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --main: #6b47af;
+  --hover-main: #eee8fa;
+  --secondary: #251b3b;
+  --bg: #f4f1fa;
+  --white: #fff;
+  --search-hover: #382b56;
+}
+
+@font-face {
+  font-family: vazir;
+  font-size: 20px;
+  src: url(../public/fonts/Vazirmatn-VariableFont_wght.ttf);
+}
+
+@theme {
+  --color-main: var(--main);
+  --color-secondary: var(--secondary);
+  --color-bg: var(--bg);
+  --color-white: var(--white);
+  --color-hover-main: var(--hover-main);
+  --color-search-hover: var(--search-hover);
+  --font-vazir: "vazir";
+}
+
+body {
+  background-color: var(--bg);
+  position: relative;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  font-family: vazir;
+}
