@@ -363,27 +363,27 @@ export default function Home() {
 
         {/* بج ها */}
 
-        <section className="flex flex-row items-center justify-between gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-6 sm:pt-8 md:pt-10">
+        <section className="flex flex-row items-center justify-between gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-2 sm:pt-4 md:pt-4">
           <img
             src="public/images/safe payment.png"
             alt=""
-            className="w-[15%] sm:w-[18%] md:w-[13%] lg:w-[12%]"
+            className="w-[8%] sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
           <img
             src="public/images/trust.png"
             alt=""
-            className="w-[15%] sm:w-[18%] md:w-[13%] lg:w-[12%]"
+            className="w-[8%] sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
           <img
             src="public/images/fast delivery.png"
             alt=""
-            className="w-[15%] sm:w-[18%] md:w-[13%] lg:w-[12%]"
+            className="w-[8%] sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
         </section>
 
         {/* دسته بندی ها */}
 
-        <div className=" flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl">
+        <div className=" flex flex-col gap-10 p-5 mx-10 my-4 md:my-8 border-2 border-gray-400 rounded-3xl">
           <Title
             img={"/icons/menu_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
             w={20}

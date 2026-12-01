@@ -2,6 +2,8 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import SearchedCard from "../../Home/components/SearchedCard";
+import MobileMenu from "@/Home/components/Drawer";
+import Drawer from "@/Home/components/Drawer";
 
 export default function Headers() {
   const [search, setSearch] = useState("");
@@ -36,21 +38,21 @@ export default function Headers() {
   return (
     <>
       {/* هدر */}
-      <header className="flex flex-col -mb-6 sm:mb-31 md:mb-32 lg:mb-34">
+      <header className="flex bg-secondary flex-col -mb-8 sm:mb-31 md:mb-32 lg:mb-34">
         {/* هدر 1 */}
-        <div className="absolute z-20 bg-secondary w-full px-5 sm:px-6 lg:px-10 fixed top-0 left-0">
-          <div className="relative flex justify-between items-center gap-x-5 py-3 sm:gap-y-2 sm:py-2">
+        <div className="absolute z-20 bg-secondary w-full px-3 sm:px-6 lg:px-10 top-0 left-0">
+          <div className="relative flex justify-between items-center py-1 sm:gap-y-2 sm:py-2">
             {/* لوگو */}
-            <Link to={"/"} className="shrink-0">
+            <Link to={"/"} className="shrink-0 order-2 sm:order-1">
               <img
-                className="w-24 sm:w-32 lg:w-40"
+                className="w-22 sm:w-32 lg:w-40"
                 src="/images/NovaShop Purple Motion Logo.png"
                 alt=""
               />
             </Link>
 
             {/* سرچ باکس */}
-            <div className="relative flex-1 min-w-0 mx-1 sm:flex-none sm:w-auto sm:mx-0 sm:absolute sm:left-[50%] sm:-translate-x-[50%]">
+            <div className="absolute top-[50%] left-[50%] -translate-x-[50%] -translate-y-[50%] flex-1 min-w-0 mx-1 sm:flex-none sm:w-auto sm:mx-0 sm:absolute sm:left-[50%] sm:-translate-x-[50%]">
               <div className="flex flex-row text-white relative w-full">
                 <input
                   id="searchInput"
@@ -59,7 +61,7 @@ export default function Headers() {
                     console.log(event.target.value);
                     setSearch(event.target.value.toLowerCase());
                   }}
-                  className="px-8 py-1 border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-full sm:w-48 md:w-56 lg:w-64"
+                  className="px-8 py-1 border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-30 text-xs sm:text-sm md:text-lg sm:w-48 md:w-56 lg:w-64"
                   type="text"
                   placeholder="جستجو..."
                 />
@@ -79,7 +81,7 @@ export default function Headers() {
 
                 <button className="hover:cursor-pointer">
                   <img
-                    className="absolute top-1/2 right-2 -translate-y-1/2"
+                    className="absolute top-1/2 right-2 -translate-y-1/2 w-4 sm:w-6"
                     src="/icons/search_26dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
                     alt=""
                   />
@@ -98,7 +100,7 @@ export default function Headers() {
             </div>
 
             {/* ورود و ثبت نام */}
-            <div className="flex flex-row text-white gap-3 sm:gap-6 lg:gap-10 text-xs sm:text-sm lg:text-base shrink-0">
+            <div className="flex flex-row items-center order-1 sm:order-2 text-white gap-3 sm:gap-6 lg:gap-10 text-xs sm:text-sm lg:text-base shrink-0">
               <a
                 href=""
                 className="hover:text-gray-400 hidden sm:flex duration-300 whitespace-nowrap"
@@ -107,16 +109,23 @@ export default function Headers() {
               </a>
 
               <a
-                className="flex flex-row hover:text-gray-400 duration-300 whitespace-nowrap"
+                className="flex flex-row hover:text-gray-400 duration-300 whitespace-nowrap order-2"
                 href=""
               >
-                <span className="hidden sm:inline">سبد خرید</span>
-                <img
-                  src="/icons/shopping_cart_26dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
-                  alt=""
-                />
+                <div className="flex flex-row items-center gap-2">
+                  <span className="hidden sm:inline">سبد خرید</span>
+                  <img
+                    src="/icons/shopping_cart_26dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
+                    alt=""
+                    className="w-5 sm:w-5"
+                  />
+                </div>
               </a>
+
+              <Drawer />
             </div>
+
+            {/* برگر منو */}
 
             {/* هدر 2 - بدون تغییر */}
             <div className="fixed absolute z-30 lg:flex lg:flex-row md:flex md:flex-row sm:flex sm:flex-row bg-secondary w-full mt-20 text-white gap-4 sm:gap-4 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-4 items-center top-[0%] right-0 hidden text-xs sm:text-xs lg:text-base">
