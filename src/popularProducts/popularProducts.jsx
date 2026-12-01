@@ -4,6 +4,7 @@ import axios from "axios";
 import { User } from "../Context/UserContext";
 import Headers from "../Titles/headers/headers";
 import { ClimbingBoxLoader } from "react-spinners";
+import Footer from "../Home/components/Footer";
 
 export default function PopularproductsPage() {
   const [products, setProducts] = useState([]);
@@ -92,6 +93,8 @@ export default function PopularproductsPage() {
           })}
         </div>
       )}
+
+      <Footer />
     </div>
   );
 }

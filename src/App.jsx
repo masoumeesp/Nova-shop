@@ -1,13 +1,13 @@
-import { BrowserRouter, Routes, Route, RouterProvider } from "react-router";
-import Home from "./Home/home";
-import Popularproducts from "./popularProducts/PopularProducts";
-import AboutUsPage from "./about-us/aboutUsPage";
+import { RouterProvider } from "react-router";
 import { router } from "./router/route";
 import UserProvider from "./Context/UserContext";
 
 export default function App() {
   return (
     <>
+      {/* برا استفاده تمامی روت ها از context. */}
+      {/* context is used for global variables */}
+      {/* UserProvider */}
       <UserProvider>
         <RouterProvider router={router}>
           {/* متن خطا */}

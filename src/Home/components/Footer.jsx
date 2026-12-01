@@ -3,9 +3,9 @@ function Footer() {
     <footer
       id="footer"
       dir="rtl"
-      className="w-full border-t border-[#E9E5F2] bg-[#F8F7FC] px-[6%] pt-16 pb-6 text-[#29243A]"
+      className="w-full border-t border-[#E9E5F2] bg-[#F8F7FC] px-[6%] pt-5 lg:pt-16 pb-6 text-[#29243A]"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-5 pb-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
         {/* Brand */}
         <div>
           <h2

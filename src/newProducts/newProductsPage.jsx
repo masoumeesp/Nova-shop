@@ -2,13 +2,14 @@ import { useState } from "react";
 import Headers from "../Titles/headers/headers";
 import { products } from "../data";
 import NewProductsCard from "./newProductsCard";
+import Footer from "../Home/components/Footer";
 
 export default function NewProductsPage() {
   return (
     <>
       <Headers />
 
-      <div className="flex flex-row flex-wrap p-10 gap-3 ">
+      <div className="flex flex-row flex-wrap gap-4 p-4 sm:p-6 md:p-8 lg:p-10 ">
         {products
           .filter((item) => item.quantity > 12)
           .map((item) => {
@@ -28,6 +29,8 @@ export default function NewProductsPage() {
             );
           })}
       </div>
+
+      <Footer />
     </>
   );
 }

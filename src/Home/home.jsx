@@ -387,7 +387,7 @@ export default function Home() {
 
         {/* پرفروش ترین ها */}
 
-        <div className="bg-main flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl">
+        <div className=" bg-main flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl">
           <div className=" border-b-2 border-white w-[20rem] w-fit mb-3">
             <h3
               className={` text-[2.5rem] font-bold text-white flex flex-row items-center gap-2`}
@@ -401,7 +401,7 @@ export default function Home() {
             </h3>
           </div>
 
-          <div className="flex flex-row gap-7 overflow-x-auto flex gap-5">
+          <div className="flex flex-row gap-7 overflow-x-auto scrollbar-thin flex gap-5">
             {products.map((item) => {
               return (
                 <Popular

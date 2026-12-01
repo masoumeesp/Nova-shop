@@ -1,4 +1,5 @@
 import { products } from "../data";
+import Footer from "../Home/components/Footer";
 import Headers from "../Titles/headers/headers";
 import DiscountedCard from "./discountedCard";
 
@@ -27,6 +28,8 @@ export default function DiscountedProductesPage() {
             );
           })}
       </div>
+
+      <Footer />
     </>
   );
 }

@@ -17,11 +17,18 @@ export default function NewProductsCard({
   return (
     <Link
       to={`/product/${id}`}
-      className="relative text-center max-w-[19%] w-[19%] grow text-gray-800 flex flex-col items-center gap-2 max-h-[30rem] bg-white border-main  border-4 rounded-2xl py-2 px-4 hover:cursor-pointer hover:bg-hover-main hover:scale-105 duration-300"
+      className="relative text-center
+w-full sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)]
+lg:w-[calc(25%-12px)] xl:w-[calc(20%-13px)]
+grow-0 shrink-0 min-w-0
+h-[25rem] sm:h-[27rem] md:h-[26rem] lg:h-[28rem] xl:h-[28rem]
+text-gray-800 flex flex-col items-center gap-2
+bg-white border-main border-4 rounded-2xl
+pt-2 pb-10 px-3 sm:px-4
+hover:cursor-pointer hover:bg-hover-main hover:scale-[1.02] duration-300"
     >
       <img
-        className="w-[50%] h-[40%] rounded-2xl object-cover
-        "
+        className="w-[70%] sm:w-[65%] h-36 sm:h-40 rounded-2xl object-contain"
         draggable={false}
         src={image}
         alt={name}

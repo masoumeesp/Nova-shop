@@ -8,9 +8,24 @@ export default function TitlesPage() {
     <>
       <Headers />
 
-      <div className="flex flex-row gap-10 flex-wrap items-center px-10 mt-45 mb-20">
+      <div
+        className="
+  flex flex-row flex-wrap
+  justify-center items-center
+  gap-3 sm:gap-4 md:gap-5 lg:gap-6 xl:gap-8
+  px-20 sm:px-5 md:px-8 lg:px-10
+  mt-20 sm:mt-28 md:mt-32 lg:mt-36
+  mb-10 sm:mb-14 md:mb-16 lg:mb-20
+"
+      >
         {titles.map((item) => {
-          return <Classification img={item.image} title={item.category} />;
+          return (
+            <Classification
+              key={item.category}
+              img={item.image}
+              title={item.category}
+            />
+          );
         })}
       </div>
       <Footer />
