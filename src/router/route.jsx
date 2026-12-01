@@ -7,6 +7,8 @@ import PopularproductsPage from "../popularProducts/popularProducts";
 import DiscountedProductesPage from "../DiscountedProducts/discountedProducts";
 import NewProductsPage from "../newProducts/newProductsPage";
 import SingleProductPage from "./singleProducts/singleProductPage";
+import NotFoundPage from "../NotFound/NotFoundPage";
+import CategoryPage from "../category/categoryPage";
 
 export const router = createBrowserRouter([
   // each object is a route.
@@ -14,6 +16,7 @@ export const router = createBrowserRouter([
     path: "/",
     element: <Home />,
   },
+  { path: "*", element: <NotFoundPage /> },
   // {
   //     // nested route
   //     path: "/dashboard",
@@ -28,6 +31,10 @@ export const router = createBrowserRouter([
   {
     path: "/product/:id",
     element: <SingleProductPage />,
+  },
+  {
+    path: "/category/:category",
+    element: <CategoryPage />,
   },
   {
     path: "/popular-products",

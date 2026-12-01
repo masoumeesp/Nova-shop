@@ -5,7 +5,7 @@ function Classification({ title, img }) {
   bg-white flex flex-row justify-between items-center
   w-full sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)]
   lg:w-[calc(25%-12px)] xl:w-[calc(20%-13px)]
-  grow-0 shrink-0 min-w-0
+  grow shrink-0 min-w-0
   h-28 sm:h-32 md:h-36 lg:h-40
   p-3 sm:p-4 md:p-5
   rounded-2xl sm:rounded-3xl

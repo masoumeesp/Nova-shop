@@ -36,11 +36,11 @@ export default function SingleProductPage() {
       <Headers />
 
       {isLoading ? (
-        <div className="min-h-screen flex justify-center items-center">
+        <div className="h-screen min-h-screen flex justify-center items-center">
           <ClimbingBoxLoader color="#251b3b" size={29} speedMultiplier={1.05} />
         </div>
       ) : (
-        <section className="px-4 sm:px-6 lg:px-10 py-8 lg:py-12 flex flex-col lg:flex-row gap-3 lg:gap-2 items-stretch ">
+        <section className=" px-4 sm:px-6 lg:px-10 py-8 lg:py-12 flex flex-col lg:flex-row gap-3 lg:gap-2 items-stretch ">
           {/* عکس */}
           <SingleImage productInfo={productInfo} />
 

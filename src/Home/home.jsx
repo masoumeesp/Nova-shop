@@ -353,7 +353,7 @@ export default function Home() {
 
       <main>
         {/* بنر */}
-        <div className="mt-29" id="classification">
+        <div className="mt-22" id="classification">
           <img
             className="w-full rounded-2xl"
             src="/images/baner.png"
@@ -363,10 +363,22 @@ export default function Home() {
 
         {/* بج ها */}
 
-        <section className="flex flex-row items-center justify-between px-40 pt-10">
-          <img src="public/images/safe payment.png" alt="" className="w-25" />
-          <img src="public/images/trust.png" alt="" className="w-25" />
-          <img src="public/images/fast delivery.png" alt="" className="w-25" />
+        <section className="flex flex-row items-center justify-between gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-6 sm:pt-8 md:pt-10">
+          <img
+            src="public/images/safe payment.png"
+            alt=""
+            className="w-[15%] sm:w-[18%] md:w-[13%] lg:w-[12%]"
+          />
+          <img
+            src="public/images/trust.png"
+            alt=""
+            className="w-[15%] sm:w-[18%] md:w-[13%] lg:w-[12%]"
+          />
+          <img
+            src="public/images/fast delivery.png"
+            alt=""
+            className="w-[15%] sm:w-[18%] md:w-[13%] lg:w-[12%]"
+          />
         </section>
 
         {/* دسته بندی ها */}
@@ -388,7 +400,7 @@ export default function Home() {
         {/* پرفروش ترین ها */}
 
         <div className=" bg-main flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl">
-          <div className=" border-b-2 border-white w-[20rem] w-fit mb-3">
+          <div className=" border-b-2 border-white/20 pb-3 w-full mb-3">
             <h3
               className={` text-[2.5rem] font-bold text-white flex flex-row items-center gap-2`}
             >
@@ -405,6 +417,8 @@ export default function Home() {
             {products.map((item) => {
               return (
                 <Popular
+                  id={item.id}
+                  key={item.id}
                   brand={item.brand}
                   category={item.category}
                   description={item.description}
@@ -436,6 +450,8 @@ export default function Home() {
               .map((item) => {
                 return (
                   <Discounted
+                    id={item.id}
+                    key={item.id}
                     brand={item.brand}
                     category={item.category}
                     description={item.description}
@@ -457,7 +473,7 @@ export default function Home() {
           id="newArrivals"
           className="bg-main flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl"
         >
-          <div className=" border-b-2 border-white w-[20rem] w-fit mb-3">
+          <div className=" border-b-2 border-white/20 pb-3 w-full mb-3">
             <h3
               className={` text-[2.5rem] font-bold text-white flex flex-row items-center gap-2`}
             >
@@ -475,6 +491,8 @@ export default function Home() {
               .map((item) => {
                 return (
                   <NewArrivalCard
+                    key={item.id}
+                    id={item.id}
                     brand={item.brand}
                     category={item.category}
                     description={item.description}

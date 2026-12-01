@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 
 function NewArrivalCard({
   name,
@@ -9,11 +10,15 @@ function NewArrivalCard({
   rating,
   image,
   quantity,
+  id,
 }) {
   const [like, setLike] = useState(false);
 
   return (
-    <div className="relative text-center min-w-[20%] text-gray-800 flex flex-col items-center gap-2 max-h-[30rem] bg-white border-secondary  border-4 rounded-2xl py-2 px-4 hover:cursor-pointer hover:bg-hover-main duration-300">
+    <Link
+      to={`/product/${id}`}
+      className="relative text-center min-w-[20%] text-gray-800 flex flex-col items-center gap-2 max-h-[30rem] bg-white border-secondary  border-4 rounded-2xl py-2 px-4 hover:cursor-pointer hover:bg-hover-main duration-300"
+    >
       <img
         className="w-[50%] h-[40%] rounded-2xl object-cover
         "
@@ -22,7 +27,7 @@ function NewArrivalCard({
         alt={name}
       />
       <h5 className="text-[15px]">{category}</h5>
-      <h4 className="text-[20px] font-[600]">{name}</h4>
+      <h4 className="text-[19px] font-[600]">{name}</h4>
       <p className="font-[500] text-[15px]">برند: {brand}</p>
       <p className="">{rating}</p>
       <p className="text-lg line-through text-gray-400">{oldPrice} تومان</p>
@@ -44,7 +49,7 @@ function NewArrivalCard({
           alt=""
         />
       </button>
-    </div>
+    </Link>
   );
 }
 

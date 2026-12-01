@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 
 function Discounted({
   name,
@@ -9,11 +10,15 @@ function Discounted({
   rating,
   image,
   discount,
+  id,
 }) {
   const [like, setLike] = useState(false);
 
   return (
-    <div className="relative text-center max-h-[30rem] min-w-[20%]  text-gray-800 flex flex-col items-center gap-2 bg-main rounded-2xl py-2 px-4 text-white hover:cursor-pointer hover:bg-[#5c3a9b] duration-300 ">
+    <Link
+      to={`/product/${id}`}
+      className="relative text-center max-h-[30rem] min-w-[20%]  text-gray-800 flex flex-col items-center gap-2 bg-main rounded-2xl py-2 px-4 text-white hover:cursor-pointer hover:bg-[#5c3a9b] duration-300 "
+    >
       <img
         className="w-[60%] h-[40%] rounded-2xl object-cover
         "
@@ -44,7 +49,7 @@ function Discounted({
           alt=""
         />
       </button>
-    </div>
+    </Link>
   );
 }
 export default Discounted;

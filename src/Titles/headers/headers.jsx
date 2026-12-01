@@ -2,28 +2,11 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import SearchedCard from "../../Home/components/SearchedCard";
-import { ClipLoader } from "react-spinners";
 
 export default function Headers() {
   const [search, setSearch] = useState("");
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [isLoading, setLoading] = useState(true);
-
-  // useEffect(() => {
-  //   const id = setTimeout(() => {
-  //     const result = products.filter((item) => {
-  //       const match1 = item.name.toLocaleLowerCase().includes(search);
-  //       const match2 = item.category.toLocaleLowerCase().includes(search);
-  //       const match3 = item.brand.toLocaleLowerCase().includes(search);
-  //       const match4 = item.description.toLocaleLowerCase().includes(search);
-  //       const match5 = search !== "";
-
-  //       return (match1 || match2 || match3 || match4) && match5;
-  //     });
-  //     setFilteredProducts(result);
-  //   }, 500);
-  //   return () => clearTimeout(id);
-  // }, [search]);
 
   useEffect(() => {
     if (search === "") {
@@ -53,49 +36,39 @@ export default function Headers() {
   return (
     <>
       {/* هدر */}
-      <header className="flex flex-col mb-35">
+      <header className="flex flex-col -mb-6 sm:mb-31 md:mb-32 lg:mb-34">
         {/* هدر 1 */}
-        <div className="absolute z-20 bg-secondary w-full px-10 fixed top-0 left-0">
-          <div className="relative  flex flex-row justify-between items-center ">
+        <div className="absolute z-20 bg-secondary w-full px-5 sm:px-6 lg:px-10 fixed top-0 left-0">
+          <div className="relative flex justify-between items-center gap-x-5 py-3 sm:gap-y-2 sm:py-2">
             {/* لوگو */}
-            <Link to={"/"}>
+            <Link to={"/"} className="shrink-0">
               <img
-                className="w-40"
+                className="w-24 sm:w-32 lg:w-40"
                 src="/images/NovaShop Purple Motion Logo.png"
                 alt=""
               />
             </Link>
+
             {/* سرچ باکس */}
-            <div className="absolute left-[50%]  -translate-x-[50%] ">
-              <div className="flex flex-row text-white relative">
+            <div className="relative flex-1 min-w-0 mx-1 sm:flex-none sm:w-auto sm:mx-0 sm:absolute sm:left-[50%] sm:-translate-x-[50%]">
+              <div className="flex flex-row text-white relative w-full">
                 <input
                   id="searchInput"
                   value={search}
                   onChange={(event) => {
                     console.log(event.target.value);
-
                     setSearch(event.target.value.toLowerCase());
                   }}
-                  className="px-10 p-1 border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover"
+                  className="px-8 py-1 border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-full sm:w-48 md:w-56 lg:w-64"
                   type="text"
                   placeholder="جستجو..."
                 />
 
-                <div className="absolute h-[400px] opacity-100 fixed flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm">
-                  {/* {filteredProducts.map((item) => {
-            return (
-              <SearchedCard
-                key={item.id}
-                name={item.name}
-                price={item.price}
-                brand={item.brand}
-              />
-            );
-          })} */}
-
+                <div className="absolute h-[400px] opacity-100 fixed flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full sm:w-64">
                   {filteredProducts.map((item) => {
                     return (
                       <SearchedCard
+                        key={item.id}
                         name={item.title}
                         price={item.price}
                         brand={item.category}
@@ -103,6 +76,7 @@ export default function Headers() {
                     );
                   })}
                 </div>
+
                 <button className="hover:cursor-pointer">
                   <img
                     className="absolute top-1/2 right-2 -translate-y-1/2"
@@ -116,7 +90,7 @@ export default function Headers() {
                   onClick={() => setSearch("")}
                 >
                   <img
-                    src="public/icons/close_28dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                    src="/icons/close_28dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                     alt=""
                   />
                 </button>
@@ -124,16 +98,19 @@ export default function Headers() {
             </div>
 
             {/* ورود و ثبت نام */}
-
-            <div className="flex flex-row text-white gap-10">
-              <a href="" className="hover:text-gray-400 duration-300">
+            <div className="flex flex-row text-white gap-3 sm:gap-6 lg:gap-10 text-xs sm:text-sm lg:text-base shrink-0">
+              <a
+                href=""
+                className="hover:text-gray-400 hidden sm:flex duration-300 whitespace-nowrap"
+              >
                 ورود/ثبت نام
               </a>
+
               <a
-                className="flex flex-row hover:text-gray-400 duration-300"
+                className="flex flex-row hover:text-gray-400 duration-300 whitespace-nowrap"
                 href=""
               >
-                سبد خرید
+                <span className="hidden sm:inline">سبد خرید</span>
                 <img
                   src="/icons/shopping_cart_26dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
                   alt=""
@@ -141,70 +118,77 @@ export default function Headers() {
               </a>
             </div>
 
-            {/* هدر 2 */}
-
-            <div className="fixed absolute z-30 flex flex-row bg-secondary w-full mt-20 text-white gap-10 px-10 py-4 items-center top-[0%] right-0">
+            {/* هدر 2 - بدون تغییر */}
+            <div className="fixed absolute z-30 lg:flex lg:flex-row md:flex md:flex-row sm:flex sm:flex-row bg-secondary w-full mt-20 text-white gap-4 sm:gap-4 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-4 items-center top-[0%] right-0 hidden text-xs sm:text-xs lg:text-base">
               <Link
                 to={"/categories"}
-                className="hover:text-gray-400 duration-300 flex flex-row gap-1"
+                className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
               >
                 دسته بندی ها
                 <img
-                  src="public/icons/menu_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
+                  src="/icons/menu_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
                   alt=""
-                  className=""
+                  className="sm:w-4"
                 />
               </Link>
+
               <Link
                 to={"/popular-products"}
-                className="hover:text-gray-400 duration-300 flex flex-row gap-1"
+                className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
               >
                 پر فروش ترین ها
                 <img
-                  src="/icons/local_fire_department_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
+                  src="/icons/local_fire_department_28dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                   alt=""
+                  className="sm:w-4"
                 />
               </Link>
+
               <Link
                 to={"/discounted-products"}
-                className="hover:text-gray-400 duration-300 flex flex-row gap-1"
+                className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
               >
                 پیشنهاد های ویژه
                 <img
                   src="/icons/sell_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
                   alt=""
+                  className="sm:w-4"
                 />
               </Link>
 
               <Link
                 to={"/new-products"}
-                className="hover:text-gray-400 duration-300 flex flex-row gap-1"
+                className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
               >
                 محصولات جدید
                 <img
-                  src="/icons/rocket_launch_28dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"
+                  src="/icons/rocket_launch_28dp_FFF_wght500_GRAD0_opsz24.svg"
                   alt=""
+                  className="sm:w-4"
                 />
               </Link>
 
               <Link
                 to={"/about-us"}
-                className="hover:text-gray-400 duration-300 flex flex-row gap-1 cursor-pointer"
+                className="hover:text-gray-400 duration-300 flex flex-row gap-1 cursor-pointer shrink-0 items-center"
               >
                 درباره ما
                 <img
                   src="/icons/info_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
                   alt=""
+                  className="sm:w-4"
                 />
               </Link>
+
               <Link
-                href="#footer"
-                className="hover:text-gray-400 duration-300 flex flex-row gap-1"
+                to="/#footer"
+                className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
               >
                 تماس با ما
                 <img
-                  src="/icons/call_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
+                  src="/icons/call_28dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                   alt=""
+                  className="sm:w-4"
                 />
               </Link>
             </div>
