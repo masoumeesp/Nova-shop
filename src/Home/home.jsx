@@ -383,14 +383,17 @@ export default function Home() {
 
         {/* دسته بندی ها */}
 
-        <div className=" flex flex-col gap-10 p-5 mx-10 my-4 md:my-8 border-2 border-gray-400 rounded-3xl">
+        <div className=" flex flex-col lg:gap-10 p-3 md:p-5 mx-3 md:mx-10 my-4 md:my-8 border-2 border-gray-400 rounded-3xl">
           <Title
             img={"/icons/menu_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
             w={20}
             title={"دسته بندی ها"}
           />
 
-          <div className="flex flex-row flex-wrap gap-10" id="populars">
+          <div
+            className="flex flex-row flex-wrap gap-3 md:gap-10"
+            id="populars"
+          >
             {titles.map((item) => {
               return <Classification title={item.category} img={item.image} />;
             })}
@@ -399,21 +402,21 @@ export default function Home() {
 
         {/* پرفروش ترین ها */}
 
-        <div className=" bg-main flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl">
+        <div className=" bg-main flex flex-col lg:gap-10 px-2 py-3 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
           <div className=" border-b-2 border-white/20 pb-3 w-full mb-3">
             <h3
-              className={` text-[2.5rem] font-bold text-white flex flex-row items-center gap-2`}
+              className={`text-sm sm:text-xl md:text-2xl font-bold text-white flex flex-row items-center gap-2`}
             >
               پرفروش ترین ها
               <img
                 src="/icons/local_fire_department_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
                 alt=""
-                className={`w-[2.5rem]`}
+                className={`w-4 sm:w-6 md:w-8 lg:w-9`}
               />
             </h3>
           </div>
 
-          <div className="flex flex-row gap-7 overflow-x-auto scrollbar-thin flex gap-5">
+          <div className="flex flex-row md:gap-5 overflow-x-auto scrollbar-thin gap-0">
             {products.map((item) => {
               return (
                 <Popular
@@ -435,7 +438,7 @@ export default function Home() {
         {/* پیشنهاد ویژه */}
 
         <div
-          className="flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex flex-col  lg:gap-10 px-2 py-3 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
           id="discounted"
         >
           <Title
@@ -444,7 +447,7 @@ export default function Home() {
             title={"پیشنهاد ویژه"}
           />
 
-          <div className=" flex flex-row gap-7 overflow-x-auto flex gap-5 overflow-x-auto">
+          <div className=" flex flex-row gap-1 overflow-x-auto flex md:gap-5 overflow-x-auto">
             {products
               .filter((item) => item.discount > 12)
               .map((item) => {
@@ -471,17 +474,17 @@ export default function Home() {
 
         <div
           id="newArrivals"
-          className="bg-main flex flex-col gap-10 p-5 mx-10 my-15 border-2 border-gray-400 rounded-3xl"
+          className="bg-main flex flex-col lg:gap-10 px-2 py-3 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
         >
           <div className=" border-b-2 border-white/20 pb-3 w-full mb-3">
             <h3
-              className={` text-[2.5rem] font-bold text-white flex flex-row items-center gap-2`}
+              className={`text-sm sm:text-xl md:text-2xl font-bold text-white flex flex-row items-center gap-2`}
             >
               محصولات جدید
               <img
                 src="/icons/rocket_launch_28dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"
                 alt=""
-                className={`w-[2.5rem]`}
+                className={`w-4 sm:w-6 md:w-8 lg:w-9`}
               />
             </h3>
           </div>

@@ -17,7 +17,7 @@ function Discounted({
   return (
     <Link
       to={`/product/${id}`}
-      className="relative text-center max-h-[30rem] min-w-[20%]  text-gray-800 flex flex-col items-center gap-2 bg-main rounded-2xl py-2 px-4 text-white hover:cursor-pointer hover:bg-[#5c3a9b] duration-300 "
+      className="relative text-center  max-h-45  md:max-h-[30rem]  min-w-[33%] md:min-w-[20%]  text-gray-800 flex flex-col items-center gap-[2px] md:gap-2 bg-main rounded-2xl pt-[2px] md:pt-2 px-0 md:px-2  text-white hover:cursor-pointer hover:bg-[#5c3a9b] duration-300 "
     >
       <img
         className="w-[60%] h-[40%] rounded-2xl object-cover
