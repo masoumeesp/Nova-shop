@@ -1,54 +1,38 @@
 import { useState } from "react";
 import { Link } from "react-router";
-
-function NewArrivalCard({
-  name,
-  price,
-  oldPrice,
-  category,
-  brand,
-  rating,
-  image,
-  quantity,
-  id,
-}) {
+function NewArrivalCard({ name, price, oldPrice, brand, image, id }) {
   const [like, setLike] = useState(false);
-
   return (
     <Link
       to={`/product/${id}`}
       className="items-center relative
-       min-w-[90px] md:min-w-[20%]
-        max-h-45 md:max-h-[25rem] lg:min-h-[480px]
-         text-gray-800 flex flex-col
+       min-w-[110px] md:min-w-[20%]
+        max-h-38 md:max-h-[25rem] lg:min-h-[400px]
+         text-gray-800 flex flex-col justify-between
           gap-[2px] md:gap-3
            bg-white border-main border-4 
            rounded-lg md:rounded-2xl 
-           py-[4px] md:pt-2 px-0 md:px-2 
+           px-0 md:px-2 py-2
            hover:cursor-pointer hover:bg-hover-main duration-300"
     >
       <img
-        className="w-10 object-cover sm:w-12 md:w-14 lg:w-45 h-15 md:h-18 lg:h-50 rounded-2xl"
+        className="w-10 object-cover sm:w-12 md:w-14 lg:w-[200px] 
+         h-20 md:h-18 lg:h-[200px] rounded-2xl"
         draggable={false}
         src={image}
         alt={name}
       />
-      <h5 className="text-[5px] md:text-[15px] lg:text-20">{category}</h5>
-      <h4 className="text-[6px] md:text-[19px] lg:text-xl font-[600] text-center">
+      <h4 className="text-[10px] md:text-[19px] lg:text-xl font-[600] text-center">
         {name}
       </h4>
-      <p className="font-[500] text-[7px] md:text-[15px] lg:text-20">
+      <p className="font-[500] text-[10px] md:text-[15px] lg:text-20">
         برند: {brand}
       </p>
-      <p className="text-[6px] lg:text-[17px]">{rating}</p>
-      <p className="text-[7px] md:text-lg lg:text-xl line-through text-gray-400">
+      <p className="text-[10px] md:text-lg lg:text-xl line-through text-gray-400">
         {oldPrice} تومان
       </p>
-      <p className="font-bold text-[8px] md:text-2xl lg:text-2xl">
+      <p className="font-bold text-[12px] md:text-2xl lg:text-2xl">
         {price} تومان
-      </p>
-      <p className="text-green-600 font-[500] text-[8px] md:text-md lg:text-lg">
-        موجودی: {quantity}
       </p>
       <button
         onClick={() => setLike(!like)}
@@ -67,5 +51,4 @@ function NewArrivalCard({
     </Link>
   );
 }
-
 export default NewArrivalCard;

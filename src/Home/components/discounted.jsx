@@ -1,23 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router";
-
-function Discounted({
-  name,
-  price,
-  oldPrice,
-  category,
-  brand,
-  rating,
-  image,
-  discount,
-  id,
-}) {
+function Discounted({ name, price, oldPrice, brand, image, discount, id }) {
   const [like, setLike] = useState(false);
-
   return (
     <Link
       to={`/product/${id}`}
-      className="relative text-center h-38 md:max-h-[30rem] min-w-[90px] md:min-w-[20%] lg:min-h-[430px] text-gray-800 flex flex-col items-center gap-[2px] md:gap-2 bg-main rounded-lg md:rounded-2xl pt-[2px] md:pt-2 px-0 md:px-2 text-white hover:cursor-pointer hover:bg-[#5c3a9b] duration-300"
+      className="relative text-center
+       h-38 md:max-h-[30rem] lg:min-h-[400px]
+        min-w-[110px] md:min-w-[20%]
+          text-gray-800 
+          flex flex-col items-center justify-between
+           bg-main 
+           rounded-lg md:rounded-2xl
+             px-0 md:px-2 py-2
+             text-white hover:cursor-pointer hover:bg-[#5c3a9b] duration-300"
     >
       <img
         className="w-17 sm:w-12 md:w-14 lg:w-45 h-15 md:h-18 lg:h-50 rounded-lg md:rounded-2xl object-cover"
@@ -25,18 +21,16 @@ function Discounted({
         src={image}
         alt={name}
       />
-      <h5 className="text-[6px] md:text-[17px] lg:text-20">{category}</h5>
-      <h4 className="text-[7px] md:text-[19px] lg:text-xl font-[600]">
+      <h4 className="text-[10px] md:text-[19px] lg:text-xl font-[500]">
         {name}
       </h4>
-      <p className="font-[500] text-[7px] md:text-[17px] lg:text-20">
+      <p className="font-[500] text-[10px] md:text-[17px] lg:text-20">
         برند: {brand}
       </p>
-      <p className="text-[7px] lg:text-[17px]">{rating}</p>
-      <p className="text-[7px] md:text-xl lg:text-xl line-through text-gray-400">
+      <p className="text-[10px] md:text-xl lg:text-xl line-through text-gray-400">
         {oldPrice} تومان
       </p>
-      <p className="font-bold text-[8px] md:text-2xl lg:text-2xl">
+      <p className="font-bold text-[12px] md:text-2xl lg:text-2xl">
         {price} تومان
       </p>
       <span className="absolute bg-red-500 px-1 md:px-3 py-[6px] md:py-4 rounded-tr-lg rounded-bl-lg top-0 right-0 font-bold text-[10px] md:text-2xl lg:text-2xl">

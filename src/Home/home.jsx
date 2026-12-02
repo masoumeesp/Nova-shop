@@ -391,7 +391,7 @@ export default function Home() {
           />
 
           <div
-            className="flex flex-row flex-wrap gap-3 md:gap-10"
+            className="flex flex-row flex-wrap gap-1 md:gap-10"
             id="populars"
           >
             {titles.map((item) => {
@@ -402,7 +402,7 @@ export default function Home() {
 
         {/* پرفروش ترین ها */}
 
-        <div className=" bg-main flex flex-col lg:gap-10 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
+        <div className=" bg-main flex flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
           <div className=" border-b-2 border-white/20 pb-2 md:pb-3 w-full mb-3">
             <h3
               className={`text-sm sm:text-xl md:text-2xl px-2 pb-0 font-bold text-white flex flex-row items-center gap-2`}
@@ -438,7 +438,7 @@ export default function Home() {
         {/* پیشنهاد ویژه */}
 
         <div
-          className="flex flex-col  lg:gap-10 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex flex-col  lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
           id="discounted"
         >
           <Title
@@ -474,7 +474,7 @@ export default function Home() {
 
         <div
           id="newArrivals"
-          className="bg-main flex flex-col lg:gap-10 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
+          className="bg-main flex flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
         >
           <div className=" border-b-2 border-white/20 pb-2 w-full mb-3">
             <h3
