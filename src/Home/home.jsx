@@ -383,7 +383,7 @@ export default function Home() {
 
         {/* دسته بندی ها */}
 
-        <div className=" flex flex-col lg:gap-10 p-3 md:p-5 mx-3 md:mx-10 my-4 md:my-8 border-2 border-gray-400 rounded-3xl">
+        <div className=" flex flex-col lg:gap-10 py-2 px-1 md:p-3 md:p-5 mx-3 md:mx-10 my-4 md:my-8 border-2 border-gray-400 rounded-3xl">
           <Title
             img={"/icons/menu_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
             w={20}
@@ -402,10 +402,10 @@ export default function Home() {
 
         {/* پرفروش ترین ها */}
 
-        <div className=" bg-main flex flex-col lg:gap-10 px-2 py-3 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
-          <div className=" border-b-2 border-white/20 pb-3 w-full mb-3">
+        <div className=" bg-main flex flex-col lg:gap-10 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
+          <div className=" border-b-2 border-white/20 pb-2 md:pb-3 w-full mb-3">
             <h3
-              className={`text-sm sm:text-xl md:text-2xl font-bold text-white flex flex-row items-center gap-2`}
+              className={`text-sm sm:text-xl md:text-2xl px-2 pb-0 font-bold text-white flex flex-row items-center gap-2`}
             >
               پرفروش ترین ها
               <img
@@ -438,7 +438,7 @@ export default function Home() {
         {/* پیشنهاد ویژه */}
 
         <div
-          className="flex flex-col  lg:gap-10 px-2 py-3 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex flex-col  lg:gap-10 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
           id="discounted"
         >
           <Title
@@ -474,11 +474,11 @@ export default function Home() {
 
         <div
           id="newArrivals"
-          className="bg-main flex flex-col lg:gap-10 px-2 py-3 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
+          className="bg-main flex flex-col lg:gap-10 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
         >
-          <div className=" border-b-2 border-white/20 pb-3 w-full mb-3">
+          <div className=" border-b-2 border-white/20 pb-2 w-full mb-3">
             <h3
-              className={`text-sm sm:text-xl md:text-2xl font-bold text-white flex flex-row items-center gap-2`}
+              className={`text-sm sm:text-xl md:text-2xl px-2 font-bold text-white flex flex-row items-center gap-2`}
             >
               محصولات جدید
               <img
@@ -488,7 +488,7 @@ export default function Home() {
               />
             </h3>
           </div>
-          <div className="flex flex-row gap-7 overflow-x-auto flex gap-5 overflow-x-auto ">
+          <div className="flex flex-row gap-0 md:gap-5 overflow-x-auto ">
             {products
               .filter((item) => item.quantity > 12)
               .map((item) => {

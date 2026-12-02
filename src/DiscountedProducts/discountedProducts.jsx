@@ -8,7 +8,7 @@ export default function DiscountedProductesPage() {
     <>
       <Headers />
 
-      <div className="flex flex-row flex-wrap p-10 gap-3 ">
+      <div className="flex flex-row flex-wrap p-10 gap-3 mt-20">
         {products
           .filter((item) => item.discount > 12)
           .map((item) => {

@@ -9,7 +9,7 @@ export default function NewProductsPage() {
     <>
       <Headers />
 
-      <div className="flex flex-row flex-wrap gap-4 p-4 sm:p-6 md:p-8 lg:p-10 ">
+      <div className="flex flex-row flex-wrap gap-4 p-4 mt-20 sm:p-6 md:p-8 lg:p-10 ">
         {products
           .filter((item) => item.quantity > 12)
           .map((item) => {

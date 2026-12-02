@@ -76,7 +76,7 @@ export default function PopularproductsPage() {
           <ClimbingBoxLoader color="#251b3b" size={27} speedMultiplier={0.8} />
         </div>
       ) : (
-        <div className="flex flex-row flex-wrap p-10 gap-3">
+        <div className="flex flex-row flex-wrap p-10 gap-3 mt-20">
           {filteredProductslimited.map((item) => {
             return (
               <Popular

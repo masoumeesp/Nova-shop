@@ -1,6 +1,6 @@
 function Title({ title, img }) {
   return (
-    <div className=" border-b-2 border-main/20 pb-3 w-[20rem] w-full mb-3">
+    <div className=" border-b-2 border-main/20 pb-2 md:pb-3 px-2 w-[20rem] w-full mb-3">
       <h3
         className={`text-sm sm:text-xl md:text-2xl te font-bold text-main flex flex-row items-center gap-2`}
       >

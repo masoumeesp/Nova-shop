@@ -5,12 +5,12 @@ function Footer() {
       dir="rtl"
       className="w-full border-t border-[#E9E5F2] bg-[#F8F7FC] px-[6%] pt-5 lg:pt-16 pb-6 text-[#29243A]"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-5 pb-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-2 pb-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
         {/* Brand */}
-        <div>
+        <div className="flex flex-col">
           <h2
             dir="ltr"
-            className="mb-4 w-fit text-3xl font-bold text-[#5925B5]"
+            className="mb-4 w-fit text-lg lg:text-3xl font-bold text-[#5925B5]"
           >
             Nova<span className="text-[#29243A]">Shop</span>
           </h2>
@@ -20,7 +20,7 @@ function Footer() {
             مطمئن.
           </p>
 
-          <div className="mt-6 flex gap-5 flex-col text-right">
+          <div className="mt-6 flex gap-3 lg:gap-5 flex-col text-right">
             <a
               dir="ltr"
               href="#"
@@ -111,7 +111,7 @@ function Footer() {
         </div>
 
         {/* Contact */}
-        <div className="flex flex-col items-start gap-4">
+        <div className="flex flex-col items-start gap-2 lg:gap-4">
           <h3 className="mb-1 text-base font-bold">ارتباط با ما</h3>
 
           <p className="text-sm leading-7 text-[#777383]">
@@ -135,7 +135,7 @@ function Footer() {
       </div>
 
       {/* Bottom Footer */}
-      <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 border-t border-[#E9E5F2] pt-6 text-center text-xs leading-6 text-[#777383] sm:flex-row">
+      <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-1 lg:gap-3 border-t border-[#E9E5F2] py-2 lg:py-6 text-center text-xs leading-6 text-[#777383] sm:flex-row">
         <p>© تمامی حقوق این وب‌سایت متعلق به NovaShop است.</p>
 
         <span dir="ltr">Designed with care by NovaShop</span>

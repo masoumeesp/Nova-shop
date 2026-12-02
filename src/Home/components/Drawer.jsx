@@ -10,15 +10,14 @@ export default function Drawer() {
       {/* Hamburger Button */}
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center justify-center p-2 text-main cursor-pointer order-1"
+        className="sm:hidden flex items-center justify-center p-2 text-main cursor-pointer order-1"
         aria-label="باز کردن منو"
       >
         <img
           src="/icons/menu_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
           alt=""
-          className=" inline sm:hidden"
+          className=""
         />
-        '
       </button>
 
       {/* Background Overlay */}
