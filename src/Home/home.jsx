@@ -355,7 +355,7 @@ export default function Home() {
         {/* بنر */}
         <div className="mt-22" id="classification">
           <img
-            className="w-full rounded-2xl"
+            className="w-full h-[200px] lg:h-auto rounded-2xl"
             src="/images/baner.png"
             alt="بنر تبلیغاتی"
           />
@@ -367,17 +367,17 @@ export default function Home() {
           <img
             src="public/images/safe payment.png"
             alt=""
-            className="w-[8%] sm:w-[8%] md:w-[8%] lg:w-[8%]"
+            className="w-17 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
           <img
             src="public/images/trust.png"
             alt=""
-            className="w-[8%] sm:w-[8%] md:w-[8%] lg:w-[8%]"
+            className="w-18 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
           <img
             src="public/images/fast delivery.png"
             alt=""
-            className="w-[8%] sm:w-[8%] md:w-[8%] lg:w-[8%]"
+            className="w-18 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
         </section>
 
@@ -388,10 +388,11 @@ export default function Home() {
             img={"/icons/menu_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
             w={20}
             title={"دسته بندی ها"}
+            color={"main"}
           />
 
           <div
-            className="flex flex-row flex-wrap gap-1 md:gap-10"
+            className="flex flex-row flex-wrap justify-center gap-1 md:gap-10"
             id="populars"
           >
             {titles.map((item) => {
@@ -402,20 +403,14 @@ export default function Home() {
 
         {/* پرفروش ترین ها */}
 
-        <div className=" bg-main flex flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
-          <div className=" border-b-2 border-white/20 pb-2 md:pb-3 w-full mb-3">
-            <h3
-              className={`text-sm sm:text-xl md:text-2xl px-2 pb-0 font-bold text-white flex flex-row items-center gap-2`}
-            >
-              پرفروش ترین ها
-              <img
-                src="/icons/local_fire_department_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
-                alt=""
-                className={`w-4 sm:w-6 md:w-8 lg:w-9`}
-              />
-            </h3>
-          </div>
-
+        <div className="bg-main flex flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
+          <Title
+            img={
+              "/icons/local_fire_department_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
+            }
+            title={"پرفروش ترین ها"}
+            color={"white"}
+          />
           <div className="flex flex-row md:gap-5 overflow-x-auto scrollbar-thin gap-0">
             {products.map((item) => {
               return (
@@ -443,8 +438,8 @@ export default function Home() {
         >
           <Title
             img={"/icons/sell_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
-            w={20}
             title={"پیشنهاد ویژه"}
+            color={"main"}
           />
 
           <div className=" flex flex-row gap-1 overflow-x-auto flex md:gap-5 overflow-x-auto">
@@ -474,21 +469,14 @@ export default function Home() {
 
         <div
           id="newArrivals"
-          className="bg-main flex flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex bg-main flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
         >
-          <div className=" border-b-2 border-white/20 pb-2 w-full mb-3">
-            <h3
-              className={`text-sm sm:text-xl md:text-2xl px-2 font-bold text-white flex flex-row items-center gap-2`}
-            >
-              محصولات جدید
-              <img
-                src="/icons/rocket_launch_28dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"
-                alt=""
-                className={`w-4 sm:w-6 md:w-8 lg:w-9`}
-              />
-            </h3>
-          </div>
-          <div className="flex flex-row gap-0 md:gap-5 overflow-x-auto ">
+          <Title
+            img={"/icons/rocket_launch_28dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"}
+            title={"محصولات جدید"}
+            color={"white"}
+          />
+          <div className="flex flex-row gap-1 md:gap-5 overflow-x-auto ">
             {products
               .filter((item) => item.quantity > 12)
               .map((item) => {

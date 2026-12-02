@@ -6,7 +6,7 @@ function Classification({ title, img }) {
   w-full sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)]
   lg:w-[calc(25%-12px)] xl:w-[calc(20%-13px)]
   grow max-w-[47%]
-  h-12 sm:h-32 md:h-36 lg:h-40
+  h-26 sm:h-32 md:h-36 lg:h-40
   p-3 sm:p-4 md:p-5
   rounded-2xl sm:rounded-3xl
   border border-[#E9E5F2]
@@ -16,8 +16,8 @@ function Classification({ title, img }) {
     >
       <h3
         className="
-    text-main font-semibold
-    text-xs sm:text-lg md:text-xl lg:text-2xl xl:text-[30px]
+    text-main font-[500]
+    text-xl sm:text-lg md:text-xl lg:text-2xl xl:text-[30px]
     mr-2 sm:mr-3
     break-words
   "
@@ -28,7 +28,7 @@ function Classification({ title, img }) {
       <img
         src={img}
         alt={title}
-        className="w-[25%] sm:w-[38%] md:w-[40%] max-h-full object-contain rounded-2xl"
+        className="w-20 sm:w-[38%] md:w-[40%]  max-h-full object-contain rounded-2xl"
       />
     </div>
   );

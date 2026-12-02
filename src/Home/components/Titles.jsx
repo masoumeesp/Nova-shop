@@ -1,11 +1,13 @@
-function Title({ title, img }) {
+function Title({ title, img, color }) {
   return (
-    <div className=" border-b-2 border-main/20 pb-2 md:pb-3 px-2 w-[20rem] w-full mb-3">
+    <div
+      className={`border-b-2 border-${color}/20 pb-2 md:pb-3 px-2 w-[20rem] w-full mb-3`}
+    >
       <h3
-        className={`text-sm sm:text-xl md:text-2xl te font-bold text-main flex flex-row items-center gap-2`}
+        className={`text-2xl sm:text-xl md:text-2xl te font-bold text-${color} flex flex-row items-center gap-1`}
       >
         {title}
-        <img src={img} alt="" className={`w-4 sm:w-6 md:w-8 lg:w-9`} />
+        <img src={img} alt="" className={`w-7 sm:w-6 md:w-8 lg:w-9`} />
       </h3>
     </div>
   );

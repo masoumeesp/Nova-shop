@@ -22,9 +22,9 @@ w-full sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)]
 lg:w-[calc(25%-12px)] xl:w-[calc(20%-13px)]
 grow-0 shrink-0 min-w-0
 h-[25rem] sm:h-[27rem] md:h-[26rem] lg:h-[28rem] xl:h-[25rem]
-text-gray-800 flex flex-col items-center gap-2
+text-gray-800 flex flex-col items-center justify-between
 bg-white border-main border-4 rounded-2xl
-pt-2 pb-5 px-3 sm:px-4
+py-5 px-3 sm:px-4
 hover:cursor-pointer hover:bg-hover-main hover:scale-[1.02] duration-300"
     >
       <img
