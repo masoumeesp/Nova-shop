@@ -5,16 +5,15 @@ import SearchedCard from "../../Home/components/SearchedCard";
 import { User } from "../../Context/UserContext";
 import MenuDrawer from "../../Home/components/MenuDrawer";
 import CartDrawer from "../../Home/components/cartDrawer";
+import { IoHomeOutline } from "react-icons/io5";
 
-export default function Headers() {
+export default function Headers({ productInfo }) {
   const [search, setSearch] = useState("");
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [isLoading, setLoading] = useState(true);
   const { cartProducts } = useContext(User);
 
-  const cartQuantity = JSON.parse(
-    localStorage.getItem("cartProducts") || "[]",
-  ).length.toLocaleString("fa-IR");
+  const cartQuantity = cartProducts.length.toLocaleString("fa-IR");
 
   useEffect(() => {
     if (search === "") {
@@ -51,7 +50,7 @@ export default function Headers() {
   return (
     <>
       {/* هدر */}
-      <header className="bg-secondary flex flex-col -mb-23 sm:-mb-23 md:-mb-23 lg:-mb-22">
+      <header className="bg-secondary flex flex-col -mb-23 sm:-mb-23 md:-mb-23 lg:-mb-15">
         {/* والد ثابت هدر 1 و 2 */}
         <div className="fixed top-0 right-0 left-0 z-50 bg-secondary w-full">
           {/* هدر 1 */}
@@ -76,24 +75,26 @@ export default function Headers() {
                       console.log(event.target.value);
                       setSearch(event.target.value.toLowerCase());
                     }}
-                    className="  px-9 py-1 h-12 lg:h-auto border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-40 focus:w-70 text-md sm:text-sm md:text-lg sm:w-48 md:w-56 lg:w-64"
+                    className="  px-9 py-1 h-12 lg:h-auto border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-40 focus:w-70 lg:focus:w-64 text-md sm:text-sm md:text-lg sm:w-48 md:w-56 lg:w-64"
                     type="text"
                     placeholder="جستجو ..."
                   />
 
                   {/* نتایج جستجو */}
-                  <div className="absolute h-[400px] opacity-100 fixed flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full sm:w-64">
-                    {filteredProducts.map((item) => {
-                      return (
-                        <SearchedCard
-                          key={item.id}
-                          name={item.title}
-                          price={item.price}
-                          brand={item.category}
-                        />
-                      );
-                    })}
-                  </div>
+                  {filteredProducts.length > 0 && (
+                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full sm:w-64">
+                      {filteredProducts.map((item) => {
+                        return (
+                          <SearchedCard
+                            key={item.id}
+                            name={item.title}
+                            price={item.price}
+                            brand={item.category}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {/* آیکون سرچ */}
                   <button className="hover:cursor-pointer">
@@ -128,7 +129,10 @@ export default function Headers() {
                   ورود/ثبت نام
                 </Link>
 
-                <CartDrawer cartQuantity={cartQuantity} />
+                <CartDrawer
+                  cartQuantity={cartQuantity}
+                  productInfo={productInfo}
+                />
 
                 {/* برگر منو */}
                 <MenuDrawer />
@@ -138,6 +142,14 @@ export default function Headers() {
 
           {/* هدر 2 */}
           <nav className="hidden sm:flex flex-row items-center bg-secondary w-full text-white gap-3 sm:gap-4 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-4 text-[10px] sm:text-xs lg:text-lg">
+            <Link
+              to={"/"}
+              className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
+            >
+              صفحه اصلی
+              <IoHomeOutline />
+            </Link>
+
             <Link
               to={"/categories"}
               className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"

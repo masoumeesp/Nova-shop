@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { User } from "../../Context/UserContext";
 import { Link } from "react-router";
 
-export default function CartDrawer({ cartQuantity }) {
+export default function CartDrawer({ cartQuantity, productInfo }) {
   const [isOpen, setIsOpen] = useState(false);
   const { cartProducts, setCartProducts } = useContext(User);
 
@@ -119,7 +119,12 @@ ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
                     تعداد: {item.quantity}
                   </p>
                   <button
-                    onClick={() => deleteProduct(item.id)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+
+                      deleteProduct(item.id);
+                    }}
                     className="cursor-pointer p-2"
                   >
                     <img
@@ -151,9 +156,12 @@ ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
               </div>
             </div>
 
-            <button className="bg-main text-white py-4 rounded-xl font-bold cursor-pointer hover:opacity-90 transition">
+            <Link
+              to={"/products-cart"}
+              className="text-center bg-main text-white py-4 rounded-xl font-bold cursor-pointer hover:opacity-90 transition"
+            >
               ادامه خرید
-            </button>
+            </Link>
           </div>
         )}
       </div>

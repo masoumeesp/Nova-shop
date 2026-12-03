@@ -9,6 +9,8 @@ import NewProductsPage from "../newProducts/newProductsPage";
 import SingleProductPage from "./singleProducts/singleProductPage";
 import NotFoundPage from "../NotFound/NotFoundPage";
 import CategoryPage from "../category/categoryPage";
+import ProductsCart from "../ProductsCart/productsCart";
+import AllProducts from "../allProducts/allProducts";
 
 export const router = createBrowserRouter([
   // each object is a route.
@@ -59,5 +61,13 @@ export const router = createBrowserRouter([
   {
     path: "/new-products",
     element: <NewProductsPage />,
+  },
+  {
+    path: "/products-Cart",
+    element: <ProductsCart />,
+  },
+  {
+    path: "/all-products",
+    element: <AllProducts />,
   },
 ]);

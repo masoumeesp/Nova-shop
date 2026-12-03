@@ -7,7 +7,7 @@ function AboutUs() {
     <>
       <section
         dir="rtl"
-        className="w-full px-4 sm:px-6 md:px-8 lg:px-13 py-6 sm:py-8 lg:py-10 bg-white"
+        className="w-full px-4 sm:px-6 md:px-8 lg:px-13 py-6 sm:py-8 lg:py-10 mt-20 bg-white"
       >
         <div className="w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-10 lg:gap-12 items-center">
           {/* Image */}

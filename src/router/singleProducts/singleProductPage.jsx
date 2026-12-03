@@ -33,7 +33,7 @@ export default function SingleProductPage() {
 
   return (
     <>
-      <Headers />
+      <Headers productInfo={productInfo} />
 
       {isLoading ? (
         <div className="h-screen flex justify-center items-center">

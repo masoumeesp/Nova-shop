@@ -4,10 +4,8 @@ import { User } from "../../Context/UserContext";
 
 export default function AddToCart({ productInfo }) {
   const [count, setCount] = useState(1);
-  const [deleteProduct, setDeleteProduct] = useState(
-    localStorage.getItem("deleteProductBtn") || false,
-  );
-  const { setCartProducts, cartProducts } = useContext(User);
+  const { setCartProducts, cartProducts, setDeleteProduct, deleteProduct } =
+    useContext(User);
 
   // تغییر قیمت
   const shownPrice = Math.round(productInfo.price * 100000).toLocaleString(
@@ -39,10 +37,6 @@ export default function AddToCart({ productInfo }) {
   useEffect(() => {
     localStorage.setItem("cartProducts", JSON.stringify(cartProducts));
   }, [cartProducts]);
-
-  useEffect(() => {
-    localStorage.setItem("deleteProductBtn", deleteProduct);
-  }, [deleteProduct]);
 
   return (
     <div className="w-full lg:w-[15%] lg:grow border border-main/20 rounded-[28px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-5 lg:p-6 flex flex-col gap-10 hover:shadow-[0_12px_30px_rgba(120,80,200,0.12)] hover:border-main/40 transition-all duration-500">
@@ -175,6 +169,7 @@ export default function AddToCart({ productInfo }) {
                     quantity: count,
                     oldRealPrice,
                     oldShownPrice,
+                    deleteProduct: true,
                   },
                 ];
               });

@@ -10,6 +10,7 @@ export default function UserProvider({ children }) {
   });
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [deleteProduct, setDeleteProduct] = useState(false);
 
   useEffect(() => {
     async function getProducts() {
@@ -30,7 +31,15 @@ export default function UserProvider({ children }) {
   }, []);
 
   return (
-    <User.Provider value={{ cartProducts, setCartProducts, loading }}>
+    <User.Provider
+      value={{
+        cartProducts,
+        setCartProducts,
+        loading,
+        setDeleteProduct,
+        deleteProduct,
+      }}
+    >
       {children}
     </User.Provider>
   );
