@@ -4,28 +4,45 @@ import { User } from "../../Context/UserContext";
 
 export default function AddToCart({ productInfo }) {
   const [count, setCount] = useState(1);
-  const [deleteProduct, setDeleteProduct] = useState(false);
+  const [deleteProduct, setDeleteProduct] = useState(
+    localStorage.getItem("deleteProductBtn") || false,
+  );
   const { setCartProducts, cartProducts } = useContext(User);
 
+  // تغییر قیمت
   const shownPrice = Math.round(productInfo.price * 100000).toLocaleString(
     "fa-IR",
   );
+
   const realPrice = Math.round(productInfo.price * 100000);
 
+  const oldShownPrice =
+    Math.round(
+      (Math.round(productInfo.price * 100000) *
+        (Math.round(productInfo.discountPercentage) + 100)) /
+        100,
+    )
+      .toLocaleString("fa-IR")
+      .slice(0, -3) + "۰۰۰";
+
+  const oldRealPrice = Math.round(
+    (Math.round(productInfo.price * 100000) *
+      (Math.round(productInfo.discountPercentage) + 100)) /
+      100,
+  );
+
+  let newStock = Math.ceil((productInfo.stock * 10) / 100);
   useEffect(() => {
     console.log(cartProducts);
   }, [cartProducts]);
 
-  // تغییر قیمت
-  let oldPrice = Math.round(
-    (Math.round(productInfo.price * 100000) *
-      (Math.round(productInfo.discountPercentage) + 100)) /
-      100,
-  ).toLocaleString("fa-IR");
+  useEffect(() => {
+    localStorage.setItem("cartProducts", JSON.stringify(cartProducts));
+  }, [cartProducts]);
 
-  oldPrice = oldPrice.slice(0, -3) + "۰۰۰";
-
-  let newStock = Math.ceil((productInfo.stock * 10) / 100);
+  useEffect(() => {
+    localStorage.setItem("deleteProductBtn", deleteProduct);
+  }, [deleteProduct]);
 
   return (
     <div className="w-full lg:w-[15%] lg:grow border border-main/20 rounded-[28px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-5 lg:p-6 flex flex-col gap-10 hover:shadow-[0_12px_30px_rgba(120,80,200,0.12)] hover:border-main/40 transition-all duration-500">
@@ -48,7 +65,7 @@ export default function AddToCart({ productInfo }) {
         <div className="flex flex-wrap justify-between items-center gap-3">
           <p className="text-base sm:text-lg text-gray-400">قیمت اصلی :</p>
           <p className="text-base sm:text-lg text-gray-400 line-through">
-            {oldPrice} تومان
+            {oldShownPrice} تومان
           </p>
         </div>
 
@@ -156,6 +173,8 @@ export default function AddToCart({ productInfo }) {
                     realPrice,
                     image: productInfo.images[0],
                     quantity: count,
+                    oldRealPrice,
+                    oldShownPrice,
                   },
                 ];
               });

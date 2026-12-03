@@ -5,7 +5,9 @@ import Cookies from "js-cookie";
 export const User = createContext(null);
 
 export default function UserProvider({ children }) {
-  const [cartProducts, setCartProducts] = useState([]);
+  const [cartProducts, setCartProducts] = useState(() => {
+    return JSON.parse(localStorage.getItem("cartProducts")) || [];
+  });
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 

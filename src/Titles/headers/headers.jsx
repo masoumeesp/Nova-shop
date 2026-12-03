@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import SearchedCard from "../../Home/components/SearchedCard";
 import { User } from "../../Context/UserContext";
 import MenuDrawer from "../../Home/components/MenuDrawer";
+import CartDrawer from "../../Home/components/cartDrawer";
 
 export default function Headers() {
   const [search, setSearch] = useState("");
@@ -11,7 +12,9 @@ export default function Headers() {
   const [isLoading, setLoading] = useState(true);
   const { cartProducts } = useContext(User);
 
-  const cartQuantity = cartProducts.length.toLocaleString("fa-IR");
+  const cartQuantity = JSON.parse(
+    localStorage.getItem("cartProducts") || "[]",
+  ).length.toLocaleString("fa-IR");
 
   useEffect(() => {
     if (search === "") {
@@ -118,28 +121,14 @@ export default function Headers() {
 
               {/* ورود و ثبت نام */}
               <div className="flex flex-row items-center order-1 sm:order-2 text-white gap-3 sm:gap-4 lg:gap-5 text-xl sm:text-sm lg:text-lg shrink-0">
-                <a
-                  href=""
+                <Link
+                  to={"/sign-log"}
                   className="hover:text-gray-400 hidden sm:flex duration-300 whitespace-nowrap"
                 >
                   ورود/ثبت نام
-                </a>
+                </Link>
 
-                <a
-                  className="flex flex-row hover:text-gray-400 duration-300 whitespace-nowrap order-2"
-                  href=""
-                >
-                  <div className="relative flex flex-row items-center gap-1 text-center">
-                    <img
-                      src="/icons/shopping_cart_26dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
-                      alt=""
-                      className="w-8"
-                    />
-                    <span className="absolute bottom-0 right-0 bg-red-500 w-4 h-4 text-center text-[13px] rounded-sm">
-                      {cartQuantity}
-                    </span>
-                  </div>
-                </a>
+                <CartDrawer cartQuantity={cartQuantity} />
 
                 {/* برگر منو */}
                 <MenuDrawer />
