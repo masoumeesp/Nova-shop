@@ -25,6 +25,20 @@
   --font-vazir: "vazir";
 }
 
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.logo-float {
+  animation: logoFloat 2s infinite;
+}
+
 body {
   background-color: var(--bg);
   position: relative;

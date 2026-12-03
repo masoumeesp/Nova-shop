@@ -2,13 +2,18 @@ import { titles } from "../data";
 import Classification from "../Home/components/Classification";
 import Footer from "../Home/components/Footer";
 import Headers from "./headers/headers";
+import { motion } from "framer-motion";
 
 export default function TitlesPage() {
   return (
     <>
       <Headers />
 
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.4 }}
         className="
   flex flex-row flex-wrap
   justify-center items-center
@@ -27,7 +32,7 @@ export default function TitlesPage() {
             />
           );
         })}
-      </div>
+      </motion.div>
       <Footer />
     </>
   );

@@ -11,6 +11,7 @@ import Api from "./components/api";
 import axios from "axios";
 import { Link, useNavigate } from "react-router";
 import Headers from "../Titles/headers/headers";
+import { motion } from "framer-motion";
 
 export default function Home() {
   const products = [
@@ -343,6 +344,33 @@ export default function Home() {
     },
   ];
 
+  const containerVariants = {
+    hidden: {
+      opacity: 0,
+    },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: {
+      opacity: 0,
+      y: 30,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    },
+  };
+
   const navigate = useNavigate();
 
   return (
@@ -363,27 +391,44 @@ export default function Home() {
 
         {/* بج ها */}
 
-        <section className="flex flex-row items-center justify-between my-5 lg:my-0 gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-2 sm:pt-4 md:pt-4">
-          <img
-            src="public/images/safe payment.png"
-            alt=""
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="flex flex-row items-center justify-between my-5 lg:my-0 gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-2 sm:pt-4 md:pt-4"
+        >
+          <motion.img
+            variants={itemVariants}
+            src="/images/safe payment.png"
+            alt="پرداخت امن"
             className="w-17 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
-          <img
-            src="public/images/trust.png"
-            alt=""
+
+          <motion.img
+            variants={itemVariants}
+            src="/images/trust.png"
+            alt="ضمانت اصالت کالا"
             className="w-18 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
-          <img
-            src="public/images/fast delivery.png"
-            alt=""
+
+          <motion.img
+            variants={itemVariants}
+            src="/images/fast delivery.png"
+            alt="ارسال فوری"
             className="w-18 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
-        </section>
+        </motion.div>
 
         {/* دسته بندی ها */}
 
-        <div className=" flex flex-col lg:gap-10 py-2 px-1  md:p-5 mx-3 md:mx-10 my-10 md:my-8 border-2 border-gray-400 rounded-3xl">
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
+          className="flex flex-col lg:gap-10 py-2 px-1 md:p-5 mx-3 md:mx-10 my-10 md:my-8 border-2 border-gray-400 rounded-3xl"
+        >
           <Title
             img={"/icons/menu_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
             w={20}
@@ -396,14 +441,26 @@ export default function Home() {
             id="populars"
           >
             {titles.map((item) => {
-              return <Classification title={item.category} img={item.image} />;
+              return (
+                <Classification
+                  key={item.category}
+                  title={item.category}
+                  img={item.image}
+                />
+              );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* پرفروش ترین ها */}
 
-        <div className="bg-main flex flex-col lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 my-15 border-2 border-gray-400 rounded-3xl">
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.4 }}
+          className="bg-main flex flex-col lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 my-15 border-2 border-gray-400 rounded-3xl"
+        >
           <Title
             img={
               "/icons/local_fire_department_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
@@ -428,11 +485,15 @@ export default function Home() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* پیشنهاد ویژه */}
 
-        <div
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex flex-col  lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
           id="discounted"
         >
@@ -463,11 +524,15 @@ export default function Home() {
                 );
               })}
           </div>
-        </div>
+        </motion.div>
 
         {/* محصولات جدید */}
 
-        <div
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
           id="newArrivals"
           className="flex bg-main flex-col lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
         >
@@ -497,7 +562,7 @@ export default function Home() {
                 );
               })}
           </div>
-        </div>
+        </motion.div>
 
         {/* درباره ما */}
 

@@ -2,13 +2,20 @@ import { products } from "../data";
 import Footer from "../Home/components/Footer";
 import Headers from "../Titles/headers/headers";
 import DiscountedCard from "./discountedCard";
+import { motion } from "framer-motion";
 
 export default function DiscountedProductesPage() {
   return (
     <>
       <Headers />
 
-      <div className="flex flex-row flex-wrap p-10 gap-3 mt-20">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.4 }}
+        className="flex flex-row flex-wrap p-10 gap-3 mt-20"
+      >
         {products
           .filter((item) => item.discount > 12)
           .map((item) => {
@@ -27,7 +34,7 @@ export default function DiscountedProductesPage() {
               />
             );
           })}
-      </div>
+      </motion.div>
 
       <Footer />
     </>

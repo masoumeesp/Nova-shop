@@ -5,6 +5,7 @@ import { User } from "../Context/UserContext";
 import Headers from "../Titles/headers/headers";
 import { ClimbingBoxLoader } from "react-spinners";
 import Footer from "../Home/components/Footer";
+import { motion } from "framer-motion";
 
 export default function PopularproductsPage() {
   const [products, setProducts] = useState([]);
@@ -76,7 +77,13 @@ export default function PopularproductsPage() {
           <ClimbingBoxLoader color="#251b3b" size={27} speedMultiplier={0.8} />
         </div>
       ) : (
-        <div className="flex flex-row flex-wrap p-10 gap-3 mt-20">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.4 }}
+          className="flex flex-row flex-wrap p-10 gap-3 mt-20"
+        >
           {filteredProductslimited.map((item) => {
             return (
               <Popular
@@ -91,7 +98,7 @@ export default function PopularproductsPage() {
               />
             );
           })}
-        </div>
+        </motion.div>
       )}
 
       <Footer />

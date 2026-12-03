@@ -3,13 +3,20 @@ import Headers from "../Titles/headers/headers";
 import { products } from "../data";
 import NewProductsCard from "./newProductsCard";
 import Footer from "../Home/components/Footer";
+import { motion } from "framer-motion";
 
 export default function NewProductsPage() {
   return (
     <>
       <Headers />
 
-      <div className="flex flex-row flex-wrap gap-4 p-4 mt-20 sm:p-6 md:p-8 lg:p-10 ">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.4 }}
+        className="flex flex-row flex-wrap gap-4 p-4 mt-20 sm:p-6 md:p-8 lg:p-10 "
+      >
         {products
           .filter((item) => item.quantity > 12)
           .map((item) => {
@@ -28,7 +35,7 @@ export default function NewProductsPage() {
               />
             );
           })}
-      </div>
+      </motion.div>
 
       <Footer />
     </>

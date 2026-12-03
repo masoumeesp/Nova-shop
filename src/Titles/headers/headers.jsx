@@ -59,9 +59,9 @@ export default function Headers({ productInfo }) {
               {/* لوگو */}
               <Link to={"/"} className="shrink-0 order-2 sm:order-1">
                 <img
-                  className="w-22 sm:w-32 lg:w-40"
+                  className="w-22 sm:w-32 lg:w-40 logo-float"
                   src="/images/NovaShop Purple Motion Logo.png"
-                  alt=""
+                  alt="NovaShop"
                 />
               </Link>
 
