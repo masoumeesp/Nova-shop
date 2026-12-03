@@ -1,6 +1,7 @@
 import { RouterProvider } from "react-router";
 import { router } from "./router/route";
 import UserProvider from "./Context/UserContext";
+import { Toaster } from "react-hot-toast";
 
 export default function App() {
   return (
@@ -9,10 +10,22 @@ export default function App() {
       {/* context is used for global variables */}
       {/* UserProvider */}
       <UserProvider>
-        <RouterProvider router={router}>
-          {/* متن خطا */}
-          {/* <Toaster></Toaster> */}
-        </RouterProvider>
+        <Toaster
+          position="top-left"
+          containerStyle={{
+            zIndex: 999999,
+            position: "fixed",
+          }}
+          toastOptions={{
+            duration: 3000,
+            style: {
+              zIndex: 999999,
+
+              fontFamily: "inherit",
+            },
+          }}
+        />
+        <RouterProvider router={router}>{/* متن خطا */}</RouterProvider>
       </UserProvider>
     </>
   );

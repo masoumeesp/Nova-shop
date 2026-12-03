@@ -1,8 +1,22 @@
-import { useState } from "react";
+import { use, useContext, useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { User } from "../../Context/UserContext";
 
 export default function AddToCart({ productInfo }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(1);
+  const [deleteProduct, setDeleteProduct] = useState(false);
+  const { setCartProducts, cartProducts } = useContext(User);
 
+  const shownPrice = Math.round(productInfo.price * 100000).toLocaleString(
+    "fa-IR",
+  );
+  const realPrice = Math.round(productInfo.price * 100000);
+
+  useEffect(() => {
+    console.log(cartProducts);
+  }, [cartProducts]);
+
+  // تغییر قیمت
   let oldPrice = Math.round(
     (Math.round(productInfo.price * 100000) *
       (Math.round(productInfo.discountPercentage) + 100)) /
@@ -11,9 +25,8 @@ export default function AddToCart({ productInfo }) {
 
   oldPrice = oldPrice.slice(0, -3) + "۰۰۰";
 
-  let newStock = (productInfo.stock * 10) / 100;
+  let newStock = Math.ceil((productInfo.stock * 10) / 100);
 
-  console.log(oldPrice);
   return (
     <div className="w-full lg:w-[15%] lg:grow border border-main/20 rounded-[28px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-5 lg:p-6 flex flex-col gap-10 hover:shadow-[0_12px_30px_rgba(120,80,200,0.12)] hover:border-main/40 transition-all duration-500">
       {/* لوگو ها */}
@@ -35,15 +48,14 @@ export default function AddToCart({ productInfo }) {
         <div className="flex flex-wrap justify-between items-center gap-3">
           <p className="text-base sm:text-lg text-gray-400">قیمت اصلی :</p>
           <p className="text-base sm:text-lg text-gray-400 line-through">
-            {oldPrice.toLocaleString("fa-IR")} تومان
+            {oldPrice} تومان
           </p>
         </div>
 
         <div className="flex flex-wrap justify-between items-center gap-3">
           <p className="text-xl font-bold text-gray-700">قیمت با تخفیف :</p>
           <p className="text-2xl sm:text-2xl font-extrabold text-green-500">
-            {Math.round(productInfo.price * 100000).toLocaleString("fa-IR")}{" "}
-            تومان
+            {shownPrice} تومان
           </p>
         </div>
       </div>
@@ -89,24 +101,94 @@ export default function AddToCart({ productInfo }) {
 
       <div className="flex flex-col items-center gap-5">
         <div className="flex flex-row gap-7 items-center ">
+          {/* اضافه کردن تعداد */}
           <button
-            onClick={() => setCount(count + 1)}
+            onClick={() => {
+              if (count === newStock) {
+                toast.error("تعداد محصول انتخاب شده بیشتر از موجودی است.");
+                return;
+              } else {
+                setCount(count + 1);
+              }
+            }}
             className="bg-hover-main px-3 py-1 rounded-lg text-black text-3xl cursor-pointer"
           >
             +
           </button>
+
+          {/* تعداد */}
           <p className="">{count}</p>
+
+          {/* کم کردن تعداد */}
           <button
-            onClick={() => setCount(Math.max(count - 1, 0))}
+            onClick={() => setCount(Math.max(count - 1, 1))}
             className="bg-hover-main px-3 py-1 rounded-lg text-black text-3xl cursor-pointer"
           >
             -
           </button>
         </div>
 
-        <button className="bg-green-700 w-full py-4 rounded-lg text-white text-xl cursor-pointer">
-          افزودن به سبد خرید
-        </button>
+        <div className="flex flex-row items-center gap-2">
+          <button
+            onClick={() => {
+              setCartProducts((prev) => {
+                const existingProduct = prev.find(
+                  (item) => item.id === productInfo.id,
+                );
+
+                if (existingProduct) {
+                  return prev.map((item) =>
+                    item.id === productInfo.id
+                      ? {
+                          ...item,
+                          quantity: count,
+                        }
+                      : item,
+                  );
+                }
+
+                return [
+                  ...prev,
+                  {
+                    id: productInfo.id,
+                    title: productInfo.title,
+                    shownPrice,
+                    realPrice,
+                    image: productInfo.images[0],
+                    quantity: count,
+                  },
+                ];
+              });
+
+              setDeleteProduct(true);
+              toast.success("محصول به سبد خرید اضافه شد.");
+            }}
+            className="bg-green-600 flex-1 px-5 h-15 rounded-lg text-white text-xl cursor-pointer"
+          >
+            افزودن به سبد خرید
+          </button>
+
+          <button
+            onClick={() => {
+              setDeleteProduct(false);
+              setCount(1);
+              setCartProducts((prev) => {
+                return prev.filter((item) => {
+                  return item.id !== productInfo.id;
+                });
+              });
+              toast.error("محصول از سبد خرید حذف شد.");
+              console.log(cartProducts);
+            }}
+            className={`${deleteProduct ? "flex" : "hidden"} bg-red-700 items-center justify-center h-15 px-4 rounded-lg cursor-pointer`}
+          >
+            <img
+              src="/icons/delete_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
+              alt="حذف"
+              className="w-10 h-10"
+            />
+          </button>
+        </div>
       </div>
     </div>
   );

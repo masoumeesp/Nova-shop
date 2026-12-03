@@ -363,7 +363,7 @@ export default function Home() {
 
         {/* بج ها */}
 
-        <section className="flex flex-row items-center justify-between gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-2 sm:pt-4 md:pt-4">
+        <section className="flex flex-row items-center justify-between my-5 lg:my-0 gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-2 sm:pt-4 md:pt-4">
           <img
             src="public/images/safe payment.png"
             alt=""
@@ -383,7 +383,7 @@ export default function Home() {
 
         {/* دسته بندی ها */}
 
-        <div className=" flex flex-col lg:gap-10 py-2 px-1 md:p-3 md:p-5 mx-3 md:mx-10 my-4 md:my-8 border-2 border-gray-400 rounded-3xl">
+        <div className=" flex flex-col lg:gap-10 py-2 px-1  md:p-5 mx-3 md:mx-10 my-10 md:my-8 border-2 border-gray-400 rounded-3xl">
           <Title
             img={"/icons/menu_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
             w={20}
@@ -403,7 +403,7 @@ export default function Home() {
 
         {/* پرفروش ترین ها */}
 
-        <div className="bg-main flex flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl">
+        <div className="bg-main flex flex-col lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 my-15 border-2 border-gray-400 rounded-3xl">
           <Title
             img={
               "/icons/local_fire_department_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
@@ -433,7 +433,7 @@ export default function Home() {
         {/* پیشنهاد ویژه */}
 
         <div
-          className="flex flex-col  lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex flex-col  lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
           id="discounted"
         >
           <Title
@@ -469,7 +469,7 @@ export default function Home() {
 
         <div
           id="newArrivals"
-          className="flex bg-main flex-col lg:gap-3 px-1 py-2 md:p-5 mx-3 md:mx-10 mt-5 lg:my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex bg-main flex-col lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
         >
           <Title
             img={"/icons/rocket_launch_28dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"}

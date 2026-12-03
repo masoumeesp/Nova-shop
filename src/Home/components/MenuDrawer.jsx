@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router";
 
-export default function Drawer() {
+export default function MenuDrawer() {
   const [open, setOpen] = useState(false);
 
   return (
