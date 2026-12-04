@@ -65,7 +65,7 @@ export default function AddToCart({ productInfo }) {
 
         <div className="flex flex-wrap justify-between items-center gap-3">
           <p className="text-xl font-bold text-gray-700">قیمت با تخفیف :</p>
-          <p className="text-2xl sm:text-2xl font-extrabold text-green-500">
+          <p className="text-2xl sm:text-2xl font-extrabold text-green-600">
             {shownPrice} تومان
           </p>
         </div>

@@ -41,7 +41,7 @@ export default function SingleProductPage() {
           <ClimbingBoxLoader color="#251b3b" size={29} speedMultiplier={1.05} />
         </div>
       ) : (
-        <main className="flex flex-col mb-10 mt-20 gap-5">
+        <main className="flex flex-col my-15 lg:my-7 gap-5">
           {/* عکس و اطلاعات محصول */}
           <section
             className=" px-4 sm:px-6 lg:px-10
@@ -62,11 +62,21 @@ export default function SingleProductPage() {
             <AddToCart productInfo={productInfo} />
           </section>
           {/* نظرات */}
-          <section className="bg-main mx-10 rounded-2xl flex flex-col items-start lg:px-10 lg:py-5 gap-5">
-            <div className="flex flex-row w-full items-center ">
-              <h3 className="text-white text-3xl w-58">نظرات مشتریان</h3>
+
+          <section
+            className="bg-main mx-3 sm:mx-5 lg:mx-10 
+          rounded-2xl flex flex-col items-start
+           px-3 py-4 
+           sm:px-5 lg:px-10 lg:py-5 
+           gap-1 lg:gap-5"
+          >
+            <div className="flex flex-row w-full items-center gap-3">
+              <h3 className="text-white text-xl sm:text-2xl lg:text-3xl w-auto lg:w-58 shrink-0">
+                نظرات مشتریان
+              </h3>
               <div className="w-full h-[1px] bg-gray-300/40"></div>
             </div>
+
             <SingleComments productInfo={productInfo} />
           </section>
         </main>

@@ -1,38 +1,39 @@
 import { convertToShamsi } from "../data";
 
 export default function SingleComments({ productInfo }) {
-  console.log(productInfo);
-
   return (
     // کانتینر کامنت ها
-    <div className="flex flex-row justify-between bg-main gap-5 rounded-2xl">
-      {productInfo.reviews.map((comment) => {
+    <div className="w-full flex flex-row flex-wrap justify-between gap-5 bg-main rounded-2xl p-4">
+      {productInfo?.reviews?.map((comment, index) => {
         return (
           // تک کامنت
-          <div className="flex-1 grow bg-white flex flex-col items-start justify-between gap-20 lg:px-5 lg:py-5 rounded-2xl">
+          <div
+            key={index}
+            className="w-full md:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]
+            bg-white flex flex-col justify-between gap-2 lg:gap-8
+            px-4 py-5 rounded-2xl"
+          >
             {/* نام و امتیاز */}
-            <div className="flex flex-row justify-between items-center lg:gap-20">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center lg:gap-3">
               {/* نام */}
-              <h5 className="text-xl text-gray-400">{comment.reviewerName}</h5>
+              <h5 className="text-lg text-gray-500">{comment.reviewerName}</h5>
 
               {/* امتیاز */}
-              <span className="text-lg flex flex-row justify-end items-center text-green-500">
-                امتیاز: {comment.rating} ستاره
-                {comment.rating === 5 && "⭐⭐⭐⭐⭐"}
-                {comment.rating === 4 && "⭐⭐⭐⭐"}
-                {comment.rating === 3 && "⭐⭐⭐"}
-                {comment.rating === 2 && "⭐⭐"}
-                {comment.rating === 1 && "⭐"}
+              <span className="text-sm text-green-500 flex flex-wrap items-center gap-1">
+                {comment.rating} از 5<span>{"⭐".repeat(comment.rating)}</span>
               </span>
             </div>
 
             {/* نظر */}
-            <p dir="ltr" className="text-2xl">
+            <p
+              dir="ltr"
+              className="text-base md:text-lg leading-8 break-words font-semibold"
+            >
               {comment.comment}
             </p>
 
             {/* تاریخ */}
-            <span className="text-lg text-gray-400">
+            <span className="text-sm text-gray-400">
               تاریخ ثبت نظر: {convertToShamsi(comment.date)}
             </span>
           </div>

@@ -6,12 +6,12 @@ function AboutUs() {
   return (
     <>
       <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, x: 40 }}
+        whileInView={{ opacity: 1, x: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.2 }}
         dir="rtl"
-        className="w-full px-4 sm:px-6 md:px-8 lg:px-13 py-6 sm:py-8 lg:py-10 mt-20 bg-white"
+        className="w-full px-4 sm:px-6 md:px-8 lg:px-13 py-6 sm:py-8 lg:py-10 rounded-2xl mt-10 bg-white"
       >
         <div className="w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-10 lg:gap-12 items-center">
           {/* Image */}

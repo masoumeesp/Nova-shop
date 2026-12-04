@@ -15,7 +15,7 @@ export default function NewProductsPage() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.4 }}
-        className="flex flex-row flex-wrap gap-4 p-4 mt-20 sm:p-6 md:p-8 lg:p-10 "
+        className="flex flex-row flex-wrap gap-4 mx-3 lg:mx-10 my-7 "
       >
         {products
           .filter((item) => item.quantity > 12)

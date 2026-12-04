@@ -14,7 +14,7 @@ export default function DiscountedProductesPage() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.4 }}
-        className="flex flex-row flex-wrap p-10 gap-3 mt-20"
+        className="flex flex-row flex-wrap mx-3 lg:mx-10 my-7 gap-3"
       >
         {products
           .filter((item) => item.discount > 12)

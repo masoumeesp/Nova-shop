@@ -51,12 +51,12 @@ export default function Headers({ productInfo }) {
   return (
     <>
       {/* هدر */}
-      <header className="bg-secondary flex flex-col -mb-23 sm:-mb-23 md:-mb-23 lg:-mb-15">
+      <header className="bg-secondary flex flex-col">
         {/* والد ثابت هدر 1 و 2 */}
         <div className="fixed top-0 right-0 left-0 z-50 bg-secondary w-full">
           {/* هدر 1 */}
           <div className="w-full px-3 sm:px-6 lg:px-10">
-            <div className="relative flex justify-between items-center py-2 h-20 sm:gap-y-2 sm:py-2">
+            <div className="relative flex flex-row flex-wrap gap-y-2 justify-between items-center w-full py-2 h-auto min-h-20 sm:flex-nowrap sm:h-20 sm:py-2">
               {/* لوگو */}
               <Link to={"/"} className="shrink-0 order-2 sm:order-1">
                 <img
@@ -67,7 +67,12 @@ export default function Headers({ productInfo }) {
               </Link>
 
               {/* سرچ باکس */}
-              <div className="absolute top-[50%] left-[50%] -translate-x-[50%] -translate-y-[50%] flex-1 min-w-0 mx-1 sm:flex-none sm:w-auto sm:mx-0 sm:absolute sm:left-[50%] sm:-translate-x-[50%]">
+              <div
+                className="relative order-3 w-full min-w-0 mt-2 z-10
+                sm:order-none sm:absolute sm:top-[50%] sm:left-[50%]
+                sm:-translate-x-[50%] sm:-translate-y-[50%]
+                sm:flex-none sm:w-auto sm:min-w-0 sm:mx-0 sm:mt-0"
+              >
                 <div className="flex flex-row text-white relative w-full">
                   <input
                     id="searchInput"
@@ -76,14 +81,19 @@ export default function Headers({ productInfo }) {
                       console.log(event.target.value);
                       setSearch(event.target.value.toLowerCase());
                     }}
-                    className=" px-9 py-1 h-12 lg:h-auto border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-40 focus:w-70 lg:focus:w-100 text-md sm:text-sm md:text-xl sm:w-70 md:w-90 lg:w-100"
+                    className="px-9 py-1 h-12 border-2 border-main rounded-xl
+                    focus:outline-0 focus:bg-search-hover
+                    w-full text-md
+                    sm:text-sm sm:w-70
+                    md:text-xl md:w-90
+                    lg:w-100 lg:h-auto"
                     type="text"
                     placeholder="جستجو ..."
                   />
 
                   {/* نتایج جستجو */}
                   {filteredProducts.length > 0 && (
-                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full ">
+                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full">
                       {filteredProducts.map((item) => {
                         return (
                           <SearchedCard
@@ -152,7 +162,6 @@ export default function Headers({ productInfo }) {
             </Link>
 
             {/* دسته بندی ها */}
-
             <CategoryDiv />
 
             <Link

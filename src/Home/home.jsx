@@ -379,9 +379,13 @@ export default function Home() {
       {/* هدر */}
       <Headers />
 
-      <main>
+      <main
+        className="mx-3 lg:mx-20 
+      mt-13 lg:mt-2 
+      mb-5 lg:mb-10 "
+      >
         {/* بنر */}
-        <div className="mt-22" id="classification">
+        <div className="" id="classification">
           <img
             className="w-full h-[200px] lg:h-auto rounded-2xl"
             src="/images/baner.png"
@@ -396,7 +400,7 @@ export default function Home() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="flex flex-row items-center justify-between my-5 lg:my-0 gap-4 px-10 sm:px-15 md:px-16 lg:px-40 pt-2 sm:pt-4 md:pt-4"
+          className="flex flex-row items-center justify-between my-5 lg:my-0 gap-4 px-5 sm:px-15 md:px-16 lg:px-40 pt-2 sm:pt-4 md:pt-4"
         >
           <motion.img
             variants={itemVariants}
@@ -420,46 +424,14 @@ export default function Home() {
           />
         </motion.div>
 
-        {/* دسته بندی ها */}
-
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col lg:gap-10 py-2 px-1 md:p-5 mx-3 md:mx-10 my-10 md:my-8 border-2 border-gray-400 rounded-3xl"
-        >
-          <Title
-            img={"/icons/menu_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
-            w={20}
-            title={"دسته بندی ها"}
-            color={"main"}
-          />
-
-          <div
-            className="flex flex-row flex-wrap justify-center gap-1 md:gap-10"
-            id="populars"
-          >
-            {titles.map((item) => {
-              return (
-                <Classification
-                  key={item.category}
-                  title={item.category}
-                  img={item.image}
-                />
-              );
-            })}
-          </div>
-        </motion.div>
-
         {/* پرفروش ترین ها */}
 
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.4 }}
-          className="bg-main flex flex-col lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 my-15 border-2 border-gray-400 rounded-3xl"
+          viewport={{ once: true, amount: 0.2 }}
+          className="bg-main flex flex-col lg:gap-3 px-1 py-5 md:p-5  my-15 border-2 border-gray-400 rounded-3xl"
         >
           <Title
             img={
@@ -543,7 +515,7 @@ export default function Home() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col bg-main lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex flex-col bg-main lg:gap-3 px-1 py-5 md:p-5 my-15 border-2 border-gray-400 rounded-3xl"
           id="discounted"
         >
           <Title
@@ -633,7 +605,7 @@ export default function Home() {
           transition={{ duration: 1, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.2 }}
           id="newArrivals"
-          className="flex bg-main flex-col lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex bg-main flex-col lg:gap-3 px-1 py-5 md:p-5  my-15 border-2 border-gray-400 rounded-3xl"
         >
           <Title
             img={"/icons/rocket_launch_28dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"}
