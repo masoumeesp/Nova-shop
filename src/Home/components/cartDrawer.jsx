@@ -33,7 +33,7 @@ export default function CartDrawer({ cartQuantity, productInfo }) {
       {/* آیکون سبد خرید */}
       <button
         onClick={() => setIsOpen(true)}
-        className="relative cursor-pointer flex flex-row items-center gap-1 text-center"
+        className="relative cursor-pointer flex flex-row items-center gap-1 text-center order-2 lg:order-1"
       >
         <img
           src="/icons/shopping_cart_26dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"

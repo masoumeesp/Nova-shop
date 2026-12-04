@@ -409,14 +409,14 @@ export default function Home() {
             variants={itemVariants}
             src="/images/trust.png"
             alt="ضمانت اصالت کالا"
-            className="w-18 sm:w-[8%] md:w-[8%] lg:w-[8%]"
+            className="w-19 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
 
           <motion.img
             variants={itemVariants}
             src="/images/fast delivery.png"
             alt="ارسال فوری"
-            className="w-18 sm:w-[8%] md:w-[8%] lg:w-[8%]"
+            className="w-20 sm:w-[8%] md:w-[8%] lg:w-[8%]"
           />
         </motion.div>
 

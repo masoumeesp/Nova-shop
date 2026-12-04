@@ -28,7 +28,7 @@ function Classification({ title, img }) {
       <img
         src={img}
         alt={title}
-        className="w-20 sm:w-[38%] md:w-[40%]  max-h-full object-contain rounded-2xl"
+        className="w-16 sm:w-[38%] md:w-[40%]  max-h-full object-contain rounded-2xl"
       />
     </div>
   );

@@ -6,6 +6,7 @@ import { User } from "../../Context/UserContext";
 import MenuDrawer from "../../Home/components/MenuDrawer";
 import CartDrawer from "../../Home/components/cartDrawer";
 import { IoHomeOutline } from "react-icons/io5";
+import CategoryDiv from "../../category/categoryDiv";
 
 export default function Headers({ productInfo }) {
   const [search, setSearch] = useState("");
@@ -141,7 +142,7 @@ export default function Headers({ productInfo }) {
           </div>
 
           {/* هدر 2 */}
-          <nav className="hidden sm:flex flex-row items-center bg-secondary w-full text-white gap-3 sm:gap-4 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-4 text-[10px] sm:text-xs lg:text-lg">
+          <nav className="hidden relative z-50 sm:flex flex-row items-center bg-secondary w-full text-white gap-3 sm:gap-4 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-4 text-[10px] sm:text-xs lg:text-lg">
             <Link
               to={"/"}
               className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
@@ -150,17 +151,9 @@ export default function Headers({ productInfo }) {
               <IoHomeOutline />
             </Link>
 
-            <Link
-              to={"/categories"}
-              className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
-            >
-              دسته بندی ها
-              <img
-                src="/icons/menu_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
-                alt=""
-                className="sm:w-4"
-              />
-            </Link>
+            {/* دسته بندی ها */}
+
+            <CategoryDiv />
 
             <Link
               to={"/popular-products"}

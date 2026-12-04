@@ -8,7 +8,7 @@ import DiscountedProductesPage from "../DiscountedProducts/discountedProducts";
 import NewProductsPage from "../newProducts/newProductsPage";
 import SingleProductPage from "./singleProducts/singleProductPage";
 import NotFoundPage from "../NotFound/NotFoundPage";
-import CategoryPage from "../category/categoryPage";
+import CategoryPage from "../category/categoryDiv";
 import ProductsCart from "../ProductsCart/productsCart";
 import AllProducts from "../allProducts/allProducts";
 
@@ -33,10 +33,6 @@ export const router = createBrowserRouter([
   {
     path: "/product/:id",
     element: <SingleProductPage />,
-  },
-  {
-    path: "/category/:category",
-    element: <CategoryPage />,
   },
   {
     path: "/popular-products",

@@ -15,7 +15,7 @@ function Title({ title, img, color }) {
 
       <Link
         to={"all-products"}
-        className={`text-${color} text-2xl sm:text-xl md:text-xl  text-${color} flex flex-row items-center`}
+        className={`text-${color} text-sm lg:text-2xl  sm:text-xl md:text-xl  text-${color} flex flex-row items-center`}
       >
         همه محصولات <SlArrowLeft />
       </Link>

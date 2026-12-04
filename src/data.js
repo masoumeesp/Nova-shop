@@ -1,3 +1,5 @@
+import { toJalaali } from "jalaali-js";
+
 export const products = [
   {
     id: 1,
@@ -326,3 +328,11 @@ export const titles = [
     image: "/images/08-jbl-charge-5.png",
   },
 ];
+
+export function convertToShamsi(date) {
+  const d = new Date(date);
+
+  const result = toJalaali(d.getFullYear(), d.getMonth() + 1, d.getDate());
+
+  return `${result.jy}/${String(result.jm).padStart(2, "0")}/${String(result.jd).padStart(2, "0")}`;
+}
