@@ -60,7 +60,7 @@ export default function Headers({ productInfo }) {
               <Link to={"/"} className="shrink-0 order-2 sm:order-1">
                 <img
                   className="w-22 sm:w-32 lg:w-40 logo-float"
-                  src="/images/NovaShop Purple Motion Logo.png"
+                  src="/images/NOVA Shop Futuristic E-Commerce Logo.png"
                   alt="NovaShop"
                 />
               </Link>
@@ -75,14 +75,14 @@ export default function Headers({ productInfo }) {
                       console.log(event.target.value);
                       setSearch(event.target.value.toLowerCase());
                     }}
-                    className="  px-9 py-1 h-12 lg:h-auto border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-40 focus:w-70 lg:focus:w-64 text-md sm:text-sm md:text-lg sm:w-48 md:w-56 lg:w-64"
+                    className=" px-9 py-1 h-12 lg:h-auto border-2 border-main rounded-xl focus:outline-0 focus:bg-search-hover w-40 focus:w-70 lg:focus:w-100 text-md sm:text-sm md:text-xl sm:w-70 md:w-90 lg:w-100"
                     type="text"
                     placeholder="جستجو ..."
                   />
 
                   {/* نتایج جستجو */}
                   {filteredProducts.length > 0 && (
-                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full sm:w-64">
+                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full ">
                       {filteredProducts.map((item) => {
                         return (
                           <SearchedCard

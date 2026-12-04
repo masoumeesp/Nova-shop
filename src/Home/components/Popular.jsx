@@ -6,6 +6,8 @@ function Popular({ name, price, brand, image, id }) {
 
   return (
     <Link
+      draggable={false}
+      onDragStart={(e) => e.preventDefault()}
       to={`/product/${id}`}
       className="items-center relative 
       min-w-[150px] md:min-w-[20%]
@@ -18,7 +20,7 @@ function Popular({ name, price, brand, image, id }) {
              hover:cursor-pointer hover:bg-hover-main duration-300"
     >
       <img
-        className="w-28 object-cover sm:w-12 md:w-14 lg:w-45 h-25 md:h-18 lg:h-50 rounded-2xl"
+        className="w-28 object-cover sm:w-12 md:w-14 lg:w-55 h-25 md:h-18 lg:h-50 rounded-2xl"
         draggable={false}
         src={image}
         alt={image}

@@ -1,17 +1,15 @@
 function SearchedCard({ name, price, brand }) {
-  const formattedPrice = new Intl.NumberFormat("fa-IR").format(price);
+  const formattedPrice = new Intl.NumberFormat("fa-IR").format(price * 100000);
 
   return (
-    <div className="min-h-[70px] flex flex-row justify-between items-center px-1 w-full max-w-[280px] overflow-hidden  border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:cursor-pointer hover:bg-hover-main hover:shadow-lg">
+    <div className="min-h-[80px] flex flex-row justify-between items-center pl-4 pr-0 w-full overflow-hidden  border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:cursor-pointer hover:bg-hover-main hover:shadow-lg">
       {/* Product Information */}
       <div className="flex flex-col gap-3 p-4">
         {/* Name */}
-        <h3 className="truncate text-[0.8rem] font-bold text-gray-800">
-          {name}
-        </h3>
+        <h3 className="truncate text-md font-semibold text-gray-800">{name}</h3>
 
         {/* Brand */}
-        <span className="text-xs font-medium text-gray-400">{brand}</span>
+        <span className="text-md font-medium text-gray-400">{brand}</span>
       </div>
 
       {/* Price */}

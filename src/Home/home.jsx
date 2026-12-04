@@ -468,7 +468,57 @@ export default function Home() {
             title={"پرفروش ترین ها"}
             color={"white"}
           />
-          <div className="flex flex-row md:gap-5 overflow-x-auto scrollbar-thin gap-0">
+          <div
+            className="flex flex-row gap-1 overflow-x-auto scrollbar-none md:gap-5 select-none"
+            onMouseDown={(e) => {
+              if (e.button !== 0) return;
+
+              const container = e.currentTarget;
+
+              container.isDragging = true;
+              container.hasMoved = false;
+              container.startX = e.clientX;
+              container.scrollStart = container.scrollLeft;
+            }}
+            onMouseMove={(e) => {
+              const container = e.currentTarget;
+
+              if (!container.isDragging) return;
+
+              const distance = e.clientX - container.startX;
+
+              if (Math.abs(distance) > 5) {
+                container.hasMoved = true;
+              }
+
+              if (container.hasMoved) {
+                e.preventDefault();
+                container.scrollLeft = container.scrollStart - distance;
+              }
+            }}
+            onMouseUp={(e) => {
+              const container = e.currentTarget;
+
+              if (container.hasMoved) {
+                container.preventClick = true;
+              }
+
+              container.isDragging = false;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.isDragging = false;
+            }}
+            onClickCapture={(e) => {
+              const container = e.currentTarget;
+
+              if (container.preventClick) {
+                e.preventDefault();
+                e.stopPropagation();
+                container.preventClick = false;
+              }
+            }}
+            onDragStart={(e) => e.preventDefault()}
+          >
             {products.map((item) => {
               return (
                 <Popular
@@ -488,22 +538,71 @@ export default function Home() {
         </motion.div>
 
         {/* پیشنهاد ویژه */}
-
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col  lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
+          className="flex flex-col bg-main lg:gap-3 px-1 py-5 md:p-5 mx-3 md:mx-10 my-15 border-2 border-gray-400 rounded-3xl"
           id="discounted"
         >
           <Title
-            img={"/icons/sell_28dp_5427A8_FILL0_wght400_GRAD0_opsz24.svg"}
+            img={"/icons/sell_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"}
             title={"پیشنهاد ویژه"}
-            color={"main"}
+            color={"white"}
           />
 
-          <div className=" flex flex-row gap-1 overflow-x-auto flex md:gap-5 overflow-x-auto">
+          <div
+            className="flex flex-row gap-1 overflow-x-auto scrollbar-none md:gap-5 select-none"
+            onMouseDown={(e) => {
+              if (e.button !== 0) return;
+
+              const container = e.currentTarget;
+
+              container.isDragging = true;
+              container.hasMoved = false;
+              container.startX = e.clientX;
+              container.scrollStart = container.scrollLeft;
+            }}
+            onMouseMove={(e) => {
+              const container = e.currentTarget;
+
+              if (!container.isDragging) return;
+
+              const distance = e.clientX - container.startX;
+
+              if (Math.abs(distance) > 5) {
+                container.hasMoved = true;
+              }
+
+              if (container.hasMoved) {
+                e.preventDefault();
+                container.scrollLeft = container.scrollStart - distance;
+              }
+            }}
+            onMouseUp={(e) => {
+              const container = e.currentTarget;
+
+              if (container.hasMoved) {
+                container.preventClick = true;
+              }
+
+              container.isDragging = false;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.isDragging = false;
+            }}
+            onClickCapture={(e) => {
+              const container = e.currentTarget;
+
+              if (container.preventClick) {
+                e.preventDefault();
+                e.stopPropagation();
+                container.preventClick = false;
+              }
+            }}
+            onDragStart={(e) => e.preventDefault()}
+          >
             {products
               .filter((item) => item.discount > 12)
               .map((item) => {
@@ -541,7 +640,57 @@ export default function Home() {
             title={"محصولات جدید"}
             color={"white"}
           />
-          <div className="flex flex-row gap-1 md:gap-5 overflow-x-auto ">
+          <div
+            className="flex flex-row gap-1 overflow-x-auto scrollbar-none md:gap-5 select-none"
+            onMouseDown={(e) => {
+              if (e.button !== 0) return;
+
+              const container = e.currentTarget;
+
+              container.isDragging = true;
+              container.hasMoved = false;
+              container.startX = e.clientX;
+              container.scrollStart = container.scrollLeft;
+            }}
+            onMouseMove={(e) => {
+              const container = e.currentTarget;
+
+              if (!container.isDragging) return;
+
+              const distance = e.clientX - container.startX;
+
+              if (Math.abs(distance) > 5) {
+                container.hasMoved = true;
+              }
+
+              if (container.hasMoved) {
+                e.preventDefault();
+                container.scrollLeft = container.scrollStart - distance;
+              }
+            }}
+            onMouseUp={(e) => {
+              const container = e.currentTarget;
+
+              if (container.hasMoved) {
+                container.preventClick = true;
+              }
+
+              container.isDragging = false;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.isDragging = false;
+            }}
+            onClickCapture={(e) => {
+              const container = e.currentTarget;
+
+              if (container.preventClick) {
+                e.preventDefault();
+                e.stopPropagation();
+                container.preventClick = false;
+              }
+            }}
+            onDragStart={(e) => e.preventDefault()}
+          >
             {products
               .filter((item) => item.quantity > 12)
               .map((item) => {
