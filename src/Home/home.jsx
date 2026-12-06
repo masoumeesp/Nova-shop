@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import AboutUs from "./components/AboutUs";
 import Classification from "./components/Classification";
 import Discounted from "./components/discounted";
@@ -12,8 +12,46 @@ import axios from "axios";
 import { Link, useNavigate } from "react-router";
 import Headers from "../Titles/headers/headers";
 import { motion } from "framer-motion";
+import { User } from "../Context/UserContext";
+
+const containerVariants = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut",
+    },
+  },
+};
+
+const containerVariants2 = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
 
 export default function Home() {
+  const { discountTimer, setDiscountTimer } = useContext(User);
   const products = [
     {
       id: 1,
@@ -344,35 +382,23 @@ export default function Home() {
     },
   ];
 
-  const containerVariants = {
-    hidden: {
-      opacity: 0,
-    },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
+  // تایمر تخفیف
+  useEffect(() => {
+    if (discountTimer <= 0) {
+      localStorage.setItem("discountTimer", 0);
+      return;
+    }
 
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 30,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-      },
-    },
-  };
+    const id = setInterval(() => {
+      setDiscountTimer((prev) => prev - 1);
+      localStorage.setItem("discountTimer", discountTimer);
+    }, 1000);
 
-  const navigate = useNavigate();
+    return () => clearInterval(id);
+  }, [discountTimer]);
 
+  const timerMinute = Math.floor(discountTimer / 60);
+  const timerSecond = discountTimer % 60;
   return (
     <>
       <Api />
@@ -382,8 +408,27 @@ export default function Home() {
       <main
         className="mx-3 lg:mx-20 
       mt-13 lg:mt-2 
-      mb-5 lg:mb-10 "
+      mb-5 lg:mb-10"
       >
+        {/* دسته بندی ها */}
+
+        <motion.div
+          variants={containerVariants2}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="flex flex-row justify-between items-center w-full"
+        >
+          {titles.map((item) => (
+            <Classification
+              key={item.id}
+              title={item.category}
+              img={item.image}
+              id={item.id}
+            />
+          ))}
+        </motion.div>
+
         {/* بنر */}
         <div className="" id="classification">
           <img
@@ -523,6 +568,15 @@ export default function Home() {
             title={"پیشنهاد ویژه"}
             color={"white"}
           />
+
+          {/* تایمر تخفیف */}
+          <p className="flex flex-row gap-2 items-center text-white text-md lg:text-lg -mt-2 mb-2 lg:-mt-3">
+            زمان باقیمانده تا اتمام تخفیف :
+            <p className="text-red-500 font-bold text-2xl">
+              {String(timerMinute).padStart(2, "0")}:
+              {String(timerSecond).padStart(2, "0")}
+            </p>
+          </p>
 
           <div
             className="flex flex-row gap-1 overflow-x-auto scrollbar-none md:gap-5 select-none"

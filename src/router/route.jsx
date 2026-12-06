@@ -3,7 +3,6 @@ import { createBrowserRouter, Outlet } from "react-router";
 import Home from "../Home/home";
 import HiPage from "./hi/hi";
 import AboutUsPage from "../about-us/aboutUsPage";
-import TitlesPage from "../Titles/titlesPage";
 import PopularproductsPage from "../popularProducts/popularProducts";
 import DiscountedProductesPage from "../DiscountedProducts/discountedProducts";
 import NewProductsPage from "../newProducts/newProductsPage";
@@ -11,8 +10,9 @@ import SingleProductPage from "./singleProducts/singleProductPage";
 import NotFoundPage from "../NotFound/NotFoundPage";
 import ProductsCart from "../ProductsCart/productsCart";
 import AllProducts from "../allProducts/allProducts";
-
 import ScrollToTop from "../Home/components/scrollTop";
+import ContactUs from "../contact-us/contactUs";
+import SingleCategoryPage from "../SingleCategoryPage/singleCategoryPage";
 
 // Layout اصلی
 function Layout() {
@@ -53,8 +53,8 @@ export const router = createBrowserRouter([
         element: <AboutUsPage />,
       },
       {
-        path: "/categories",
-        element: <TitlesPage />,
+        path: "/categories:idCategory",
+        element: <SingleCategoryPage />,
       },
       {
         path: "/discounted-products",
@@ -71,6 +71,10 @@ export const router = createBrowserRouter([
       {
         path: "/all-products",
         element: <AllProducts />,
+      },
+      {
+        path: "/contact-us",
+        element: <ContactUs />,
       },
     ],
   },

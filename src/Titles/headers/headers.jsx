@@ -106,6 +106,11 @@ export default function Headers({ productInfo }) {
                       })}
                     </div>
                   )}
+                  {filteredProducts.length === 0 && search !== "" && (
+                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full">
+                      محصولی با نام {search} یافت نشد.
+                    </div>
+                  )}
 
                   {/* آیکون سرچ */}
                   <button className="hover:cursor-pointer">
@@ -213,7 +218,7 @@ export default function Headers({ productInfo }) {
             </Link>
 
             <Link
-              to="/#footer"
+              to="/contact-us"
               className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"
             >
               تماس با ما

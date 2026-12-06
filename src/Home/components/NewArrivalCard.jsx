@@ -13,7 +13,7 @@ function NewArrivalCard({ name, price, oldPrice, brand, image, id }) {
        min-w-[150px] md:min-w-[20%]
         h-[240px] md:h-[25rem] lg:min-h-[400px]
          text-gray-800 flex flex-col justify-between
-          gap-[2px] md:gap-3
+          gap-[2px]
            bg-white border-main border-4 
            rounded-lg md:rounded-2xl 
            px-0 md:px-2 py-4

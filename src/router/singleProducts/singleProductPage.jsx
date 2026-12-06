@@ -8,6 +8,7 @@ import { ClimbingBoxLoader } from "react-spinners";
 import SingleImage from "./singleImage";
 import AddToCart from "./addToCart";
 import SingleComments from "../../singleComments/singleComments";
+import toast from "react-hot-toast";
 
 export default function SingleProductPage() {
   const { id } = useParams();
@@ -24,6 +25,7 @@ export default function SingleProductPage() {
         console.log(response.data);
       } catch (error) {
         console.log(error);
+        toast.error("محصول پیدا نشد. دوباره تلاش کنید.");
       } finally {
         setIsLoading(false);
       }

@@ -11,6 +11,9 @@ export default function UserProvider({ children }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleteProduct, setDeleteProduct] = useState(false);
+  const [discountTimer, setDiscountTimer] = useState(
+    parseInt(localStorage.getItem("discountTimer")),
+  );
 
   useEffect(() => {
     async function getProducts() {
@@ -38,6 +41,8 @@ export default function UserProvider({ children }) {
         loading,
         setDeleteProduct,
         deleteProduct,
+        discountTimer,
+        setDiscountTimer,
       }}
     >
       {children}
