@@ -79,7 +79,7 @@ export default function PopularproductsPage() {
       ) : (
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.4 }}
           className="flex flex-row flex-wrap mx-3 lg:mx-10 my-7 gap-3"

@@ -417,7 +417,7 @@ export default function Home() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-row justify-between items-center w-full"
+          className=" flex-row justify-between items-center w-full hidden sm:flex"
         >
           {titles.map((item) => (
             <Classification

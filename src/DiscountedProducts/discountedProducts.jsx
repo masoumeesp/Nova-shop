@@ -11,10 +11,10 @@ export default function DiscountedProductesPage() {
 
       <motion.div
         initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.4 }}
-        className="flex flex-row flex-wrap mx-3 lg:mx-10 my-7 gap-3"
+        className="flex flex-row flex-wrap mx-3 lg:mx-10 mb-7 mt-15 lg:my-7 gap-1 lg:gap-3"
       >
         {products
           .filter((item) => item.discount > 12)

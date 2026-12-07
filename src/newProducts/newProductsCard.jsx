@@ -19,7 +19,7 @@ export default function NewProductsCard({
     <Link
       to={`/product/${id}`}
       className="relative text-center
-w-full sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)]
+w-[170px] sm:w-[calc(50%-8px)] md:w-[calc(33.333%-11px)]
 lg:w-[calc(25%-12px)] xl:w-[calc(20%-13px)]
 grow-0 shrink-0 min-w-0
 h-[25rem] sm:h-[27rem] md:h-[26rem] lg:h-[28rem] xl:h-[30rem]

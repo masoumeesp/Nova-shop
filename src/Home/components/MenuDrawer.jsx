@@ -32,7 +32,7 @@ export default function MenuDrawer() {
         dir="rtl"
         className={`fixed top-0 right-0 z-50 h-dvh w-[75%] max-w-[320px]
           bg-main text-white shadow-2xl
-          transition-transform duration-300 ease-in-out
+          transition-transform duration-300 ease-in-out overflow-y-auto
           ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         {/* Header */}
@@ -52,6 +52,7 @@ export default function MenuDrawer() {
         <nav className="flex flex-col gap-10 p-5 ">
           <Link to={"/"}>صفحه اصلی</Link>
           <Link
+            onClick={() => setOpen(false)}
             to={"/categories"}
             className="focus:text-red-500 duration-300 flex flex-row gap-1 shrink-0 items-center"
           >
@@ -59,13 +60,15 @@ export default function MenuDrawer() {
           </Link>
 
           <Link
+            onClick={() => setOpen(false)}
             to={"/popular-products"}
-            className="focus:text-red-500duration-300 flex flex-row gap-1 shrink-0 items-center"
+            className="focus:text-red-500 duration-300 flex flex-row gap-1 shrink-0 items-center"
           >
             پر فروش ترین ها
           </Link>
 
           <Link
+            onClick={() => setOpen(false)}
             to={"/discounted-products"}
             className="focus:text-red-500 duration-300 flex flex-row gap-1 shrink-0 items-center"
           >
@@ -73,6 +76,7 @@ export default function MenuDrawer() {
           </Link>
 
           <Link
+            onClick={() => setOpen(false)}
             to={"/new-products"}
             className="focus:text-red-500 duration-300 flex flex-row gap-1 shrink-0 items-center"
           >
@@ -80,6 +84,7 @@ export default function MenuDrawer() {
           </Link>
 
           <Link
+            onClick={() => setOpen(false)}
             to={"/about-us"}
             className="focus:text-red-500 duration-300 flex flex-row gap-1 cursor-pointer shrink-0 items-center"
           >
@@ -87,6 +92,7 @@ export default function MenuDrawer() {
           </Link>
 
           <Link
+            onClick={() => setOpen(false)}
             to="/#footer"
             className="focus:text-red-500 duration-300 flex flex-row gap-1 shrink-0 items-center"
           >
