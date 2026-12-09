@@ -28,8 +28,7 @@ py-5 px-3 sm:px-4
 hover:cursor-pointer hover:bg-hover-main hover:scale-[1.02] duration-300"
     >
       <img
-        className="w-30 h-27 lg:w-60 lg:h-55 rounded-2xl object-cover
-        "
+        className="w-30 h-27 lg:w-60 lg:h-55 rounded-2xl object-cover"
         draggable={false}
         src={image}
         alt={name}
@@ -37,7 +36,7 @@ hover:cursor-pointer hover:bg-hover-main hover:scale-[1.02] duration-300"
       <h5 className="text-[14px] lg:text-[15px]">{category}</h5>
       <h4 className="text-[13px] lg:text-[20px] font-[600]">{name}</h4>
       <p className=" text-[13px] font-[500] lg:text-[15px]">برند: {brand}</p>
-      <p className="text-[13px] lg:text-[18px] absolute top-27 right-3 lg:top-54 lg:right-7 font-semibold ">
+      <p className="text-[13px] lg:text-[18px] absolute top-27 right-3 lg:top-54 lg:right-7 font-semibold">
         {rating}
       </p>
       <p className="text-[13px] lg:text-lg line-through text-gray-400">

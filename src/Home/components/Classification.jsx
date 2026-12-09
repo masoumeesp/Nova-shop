@@ -23,7 +23,7 @@ function Classification({ title, img, id }) {
   return (
     <MotionLink
       variants={cardVariants}
-      to={`/category/${id}`}
+      to={`/category/${title}`}
       className="
         flex flex-col gap-1 items-center
         w-30 sm:w-40 md:w-45

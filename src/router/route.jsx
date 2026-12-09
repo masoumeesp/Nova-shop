@@ -53,7 +53,7 @@ export const router = createBrowserRouter([
         element: <AboutUsPage />,
       },
       {
-        path: "/categories:idCategory",
+        path: "/category/:idCategory",
         element: <SingleCategoryPage />,
       },
       {

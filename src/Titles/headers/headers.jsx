@@ -11,7 +11,8 @@ import CategoryDiv from "../../category/categoryDiv";
 export default function Headers({ productInfo }) {
   const [search, setSearch] = useState("");
   const [filteredProducts, setFilteredProducts] = useState([]);
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setLoading] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const { cartProducts } = useContext(User);
 
   const cartQuantity = cartProducts.length.toLocaleString("fa-IR");
@@ -104,11 +105,6 @@ export default function Headers({ productInfo }) {
                           />
                         );
                       })}
-                    </div>
-                  )}
-                  {filteredProducts.length === 0 && search !== "" && (
-                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full">
-                      محصولی با نام {search} یافت نشد.
                     </div>
                   )}
 

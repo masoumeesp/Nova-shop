@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { titles } from "../data";
 
 export default function CategoryDiv() {
   return (
@@ -17,22 +18,13 @@ export default function CategoryDiv() {
 
       <div className="absolute right-0 top-full translate-x-[20%] pt-2 hidden group-hover:block group-focus-within:block z-[100] w-50">
         <div className="flex flex-col bg-[#251b3b] border border-white/10 rounded-lg p-2 shadow-xl">
-          {[
-            "موبایل",
-            "اکسسوری",
-            "لپتاپ",
-            "هدفون",
-            "اسمارت واچ",
-            "ماوس",
-            "کیبورد",
-            "اسپیکر",
-          ].map((category) => (
+          {titles.map((item) => (
             <Link
-              to={`/categories/${category}`}
-              key={category}
+              to={`/category/${item.category}`}
+              key={item.category}
               className="text-white text-xl text-right px-4 py-3 rounded-lg hover:bg-white/10 hover:text-purple-300 duration-300"
             >
-              {category}
+              {item.category}
             </Link>
           ))}
         </div>
