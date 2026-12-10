@@ -14,7 +14,7 @@ export default function SingleCategoryPage() {
       <main
         className="flex flex-col 
       my-0 mx-3 
-      lg:mx-10 lg:my-0
+      lg:mx-10 lg:my-7
        gap-5 bg-white
         lg:py-5 lg:px-5 rounded-xl"
       >

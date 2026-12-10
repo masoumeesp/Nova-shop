@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router";
+import { User } from "../../Context/UserContext";
 
 export default function MenuDrawer() {
   const [open, setOpen] = useState(false);
+  const { isLogIn } = useContext(User);
 
   return (
     <>
@@ -51,6 +53,8 @@ export default function MenuDrawer() {
         {/* Menu Options */}
         <nav className="flex flex-col gap-10 p-5 ">
           <Link to={"/"}>صفحه اصلی</Link>
+
+          <Link>{isLogIn ? "پروفایل" : "ورود/ثبت نام"}</Link>
           <Link
             onClick={() => setOpen(false)}
             to={"/categories"}

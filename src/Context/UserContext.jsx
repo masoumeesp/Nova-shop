@@ -1,6 +1,5 @@
 import axios from "axios";
-import { Children, createContext, useEffect, useState } from "react";
-import Cookies from "js-cookie";
+import { createContext, useEffect, useState } from "react";
 
 export const User = createContext(null);
 
@@ -14,6 +13,7 @@ export default function UserProvider({ children }) {
   const [discountTimer, setDiscountTimer] = useState(
     parseInt(localStorage.getItem("discountTimer")),
   );
+  const [isLogIn, setIsLogIn] = useState(false);
 
   useEffect(() => {
     async function getProducts() {
@@ -43,6 +43,8 @@ export default function UserProvider({ children }) {
         deleteProduct,
         discountTimer,
         setDiscountTimer,
+        isLogIn,
+        setIsLogIn,
       }}
     >
       {children}

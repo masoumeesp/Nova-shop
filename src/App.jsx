@@ -2,6 +2,7 @@ import { RouterProvider } from "react-router";
 import { router } from "./router/route";
 import UserProvider from "./Context/UserContext";
 import { Toaster } from "react-hot-toast";
+import ProtectSignInRoute from "./protectSignInRoute/protectSignInRoute";
 
 export default function App() {
   return (
@@ -25,7 +26,9 @@ export default function App() {
             },
           }}
         />
-        <RouterProvider router={router}>{/* متن خطا */}</RouterProvider>
+        <ProtectSignInRoute>
+          <RouterProvider router={router}>{/* متن خطا */}</RouterProvider>
+        </ProtectSignInRoute>
       </UserProvider>
     </>
   );

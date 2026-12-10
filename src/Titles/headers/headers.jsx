@@ -7,13 +7,15 @@ import MenuDrawer from "../../Home/components/MenuDrawer";
 import CartDrawer from "../../Home/components/cartDrawer";
 import { IoHomeOutline } from "react-icons/io5";
 import CategoryDiv from "../../category/categoryDiv";
+import { CgProfile } from "react-icons/cg";
 
 export default function Headers({ productInfo }) {
   const [search, setSearch] = useState("");
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [isLoading, setLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
-  const { cartProducts } = useContext(User);
+  const { cartProducts, isLogIn } = useContext(User);
+  console.log(isLogIn);
 
   const cartQuantity = cartProducts.length.toLocaleString("fa-IR");
 
@@ -132,11 +134,24 @@ export default function Headers({ productInfo }) {
                 </div>
               </div>
 
-              {/* ورود و ثبت نام */}
+              {/* ورود و ثبت نام و سبد خرید */}
               <div className="flex flex-row items-center order-1 sm:order-2 text-white gap-3 sm:gap-4 lg:gap-5 text-xl sm:text-sm lg:text-lg shrink-0">
+                {/* پروفایل */}
                 <Link
-                  to={"/sign-log"}
-                  className="hover:text-gray-400 hidden sm:flex duration-300 whitespace-nowrap"
+                  to={"/dashboard"}
+                  className={`hover:text-gray-400 hidden ${isLogIn && "sm:flex"} duration-300 whitespace-nowrap`}
+                >
+                  <img
+                    src="/icons/account_circle_28dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
+                    alt=""
+                    className="lg:w-8"
+                  />
+                </Link>
+
+                {/* ورود / ثبت نام */}
+                <Link
+                  to={"/"}
+                  className={`hover:text-gray-400 hidden ${!isLogIn && "sm:flex"} duration-300 whitespace-nowrap`}
                 >
                   ورود/ثبت نام
                 </Link>
