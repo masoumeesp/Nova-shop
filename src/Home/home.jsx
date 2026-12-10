@@ -742,7 +742,6 @@ export default function Home() {
         {/* درباره ما */}
 
         <div id="about-us" className="">
-          {" "}
           <AboutUs />
         </div>
       </main>

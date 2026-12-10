@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { convertToPersianNumber } from "../../data";
 
 function Popular({ name, price, brand, image, id }) {
   const [like, setLike] = useState(false);
+
+  const newPrice = convertToPersianNumber(price * 100000);
 
   return (
     <Link
@@ -26,11 +29,9 @@ function Popular({ name, price, brand, image, id }) {
         alt={image}
       />
       <h4 className="text-[14px] md:text-[19px] lg:text-xl font-[600] text-center">
-        {name}
+        {name} {brand}
       </h4>
-      <p className="font-[500] text-[13px] md:text-[17px] lg:text-20">
-        برند: {brand}
-      </p>
+
       <p className="font-bold text-[14px] md:text-2xl">{price} تومان</p>
       <button
         onClick={() => setLike(!like)}

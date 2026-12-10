@@ -7,7 +7,7 @@ export default function UserProvider({ children }) {
   const [cartProducts, setCartProducts] = useState(() => {
     return JSON.parse(localStorage.getItem("cartProducts")) || [];
   });
-  const [products, setProducts] = useState([]);
+  const [APIproducts, setAPIProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleteProduct, setDeleteProduct] = useState(false);
   const [discountTimer, setDiscountTimer] = useState(
@@ -23,7 +23,7 @@ export default function UserProvider({ children }) {
             limit: 0,
           },
         });
-        setProducts(response.data.products);
+        setAPIProducts(response.data.products);
         console.log(response.data.products);
       } catch (error) {
         console.log(error);
@@ -36,6 +36,7 @@ export default function UserProvider({ children }) {
   return (
     <User.Provider
       value={{
+        APIproducts,
         cartProducts,
         setCartProducts,
         loading,

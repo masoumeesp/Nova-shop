@@ -39,21 +39,7 @@ export default function AddToCart({ productInfo }) {
   }, [cartProducts]);
 
   return (
-    <div className="w-full lg:w-[15%] lg:grow border border-main/20 rounded-[28px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-5 lg:p-6 flex flex-col gap-10 hover:shadow-[0_12px_30px_rgba(120,80,200,0.12)] hover:border-main/40 transition-all duration-500">
-      {/* لوگو ها */}
-
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-row justify-center gap-10">
-          {" "}
-          <img src="/images/fast delivery.png" alt="" className="w-[30%]" />
-          <img src="/images/safe payment.png" alt="" className="w-[30%]" />
-        </div>
-
-        <div className="flex flex-row justify-center">
-          <img src="/images/trust.png" alt="" className="w-[30%]" />
-        </div>
-      </div>
-
+    <div className="w-full lg:h-120 lg:w-[15%] lg:grow border border-main/20 rounded-[28px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-5 lg:p-6 flex flex-col justify-between hover:shadow-[0_12px_30px_rgba(120,80,200,0.12)] hover:border-main/40 transition-all duration-500">
       {/* قیمت */}
       <div className="flex flex-col gap-4 bg-main/5 rounded-2xl p-5">
         <div className="flex flex-wrap justify-between items-center gap-3">
