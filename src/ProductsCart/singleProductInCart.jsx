@@ -12,35 +12,38 @@ export default function SingleProductINCart({
   return (
     <Link
       to={`/product/${id}`}
-      className="flex flex-row items-center justify-between 
+      className="flex flex-col lg:flex-row items-center justify-between 
     border-2 border-gray-200 
     rounded-md lg:rounded-xl
-    lg:py-1 lg:pl-5
+    px-3 py-3 gap-3
+    lg:py-1 lg:pr-5 lg:pl-10
     bg-white"
     >
-      <img src={image} alt={title} className="lg:w-20 h-20" />
+      <div className="flex flex-row gap-3 lg:gap-10 items-center w-full lg:w-auto">
+        <img
+          src={image}
+          alt={title}
+          className="w-16 h-16 lg:w-20 lg:h-20 shrink-0"
+        />
 
-      <div className="lg:text-xl">
-        <h5 className="font-bold">{title}</h5>
-        <p className="">
-          تعداد : <span className="text-main font-bold">{quantity}</span>
-        </p>
+        {/* عنوان و تعداد */}
+        <div className="text-sm lg:text-xl min-w-0">
+          <h5 className="font-bold break-words">{title}</h5>
+          <p className="">
+            تعداد : <span className="text-main font-bold">{quantity}</span>
+          </p>
+        </div>
       </div>
 
-      <div className="lg:text-xl">
-        <p className="lg:text-lg text-gray-400 line-through">
+      {/* قیمت ها */}
+      <div className="lg:text-xl flex flex-row items-center gap-2 lg:gap-5 flex-wrap">
+        <p className="text-xs sm:text-sm lg:text-lg text-gray-400 line-through">
           {oldShownPrice} تومان
         </p>
-        <p className="text-green-500 font-semibold">{ShownPrice} تومان</p>
+        <p className="text-green-500 font-semibold text-sm lg:text-xl">
+          {ShownPrice} تومان
+        </p>
       </div>
-
-      <button className="cursor-pointer" onClick={() => deleteProduct(false)}>
-        <img
-          src="/icons/delete_28dp_FFFFFF_FILL0_wght500_GRAD0_opsz24.svg"
-          alt="حذف"
-          className="w-7 p-1 bg-red-600 rounded-lg hover:bg-red-700 duration-200"
-        />
-      </button>
     </Link>
   );
 }

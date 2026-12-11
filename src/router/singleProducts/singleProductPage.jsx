@@ -88,11 +88,23 @@ export default function SingleProductPage() {
           </section>
 
           {/* لوگو ها */}
-          <div className="flex flex-row justify-between mx-60 lg:my-10">
-            <img src="/images/fast delivery.png" alt="" className="w-26" />
-            <img src="/images/safe payment.png" alt="" className="w-25" />
+          <div className="flex flex-row justify-between mx-7 my-5 lg:mx-60 lg:my-10">
+            <img
+              src="/images/fast delivery.png"
+              alt=""
+              className=" w-18 h-18 lg:h-26 lg:w-26 "
+            />
+            <img
+              src="/images/safe payment.png"
+              alt=""
+              className="w-18 h-18 lg:h-26 lg:w-25"
+            />
 
-            <img src="/images/trust.png" alt="" className="w-26" />
+            <img
+              src="/images/trust.png"
+              alt=""
+              className="w-18 h-18 lg:h-26 lg:w-26"
+            />
           </div>
 
           {/* محصولات دیگر */}

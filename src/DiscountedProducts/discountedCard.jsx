@@ -20,7 +20,7 @@ export default function DiscountedCard({
       className="relative text-center
 w-[170px]
 lg:w-[calc(25%-12px)] xl:w-[calc(20%-13px)]
-grow shrink-0 min-w-0
+grow-0 shrink-0 min-w-0
 h-[260px] sm:h-[27rem] md:h-[26rem] lg:h-[32rem] xl:h-[28rem]
 text-gray-800 flex flex-col items-center justify-between
 bg-white border-main border-4 rounded-2xl

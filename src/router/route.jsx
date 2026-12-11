@@ -8,11 +8,12 @@ import DiscountedProductesPage from "../DiscountedProducts/discountedProducts";
 import NewProductsPage from "../newProducts/newProductsPage";
 import SingleProductPage from "./singleProducts/singleProductPage";
 import NotFoundPage from "../NotFound/NotFoundPage";
-import ProductsCart from "../ProductsCart/productsCart";
+import ProductsCart from "../ProductsCart/productsCartPage";
 import AllProducts from "../allProducts/allProducts";
 import ScrollToTop from "../Home/components/scrollTop";
 import ContactUs from "../contact-us/contactUs";
 import SingleCategoryPage from "../SingleCategoryPage/singleCategoryPage";
+import ProductsCartPage from "../ProductsCart/productsCartPage";
 
 // Layout اصلی
 function Layout() {
@@ -66,7 +67,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/products-Cart",
-        element: <ProductsCart />,
+        element: <ProductsCartPage />,
       },
       {
         path: "/all-products",

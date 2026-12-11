@@ -7,6 +7,7 @@
   --bg: #f4f1fa;
   --white: #fff;
   --search-hover: #382b56;
+  --bg-cart: #dddddd;
 }
 
 @font-face {
@@ -22,6 +23,7 @@
   --color-white: var(--white);
   --color-hover-main: var(--hover-main);
   --color-search-hover: var(--search-hover);
+  --color-bg-cart: var(--bg-cart);
   --font-vazir: "vazir";
 }
 

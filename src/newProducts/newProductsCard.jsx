@@ -38,16 +38,11 @@ hover:cursor-pointer hover:bg-hover-main hover:scale-[1.02] duration-300"
       <h4 className="text-[13px] lg:text-[20px] font-[600]">
         {name} {brand}
       </h4>
-      <p className="text-[13px] lg:text-[18px] absolute top-26 right-3 lg:top-53 lg:right-7 font-semibold">
-        {rating}
-      </p>
       <p className="text-[13px] lg:text-lg line-through text-gray-400">
         {oldPrice} تومان
       </p>
       <p className="text-[14px] lg:text-lg font-bold text-xl">{price} تومان</p>
-      <p className="text-green-600 font-[400] text-[13px] lg:text-[15px]">
-        موجودی: {quantity}
-      </p>
+
       <button
         onClick={(event) => {
           setLike(!like);
