@@ -7,13 +7,15 @@ import MenuDrawer from "../../Home/components/MenuDrawer";
 import CartDrawer from "../../Home/components/cartDrawer";
 import { IoHomeOutline } from "react-icons/io5";
 import CategoryDiv from "../../category/categoryDiv";
-import { CgProfile } from "react-icons/cg";
+import LogWindow from "../../log-sign/logWindow";
+import SignWindow from "../../log-sign/signWindow";
 
 export default function Headers({ productInfo }) {
   const [search, setSearch] = useState("");
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [isLoading, setLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const { cartProducts, isLogIn } = useContext(User);
   console.log(isLogIn);
 
@@ -96,7 +98,7 @@ export default function Headers({ productInfo }) {
 
                   {/* نتایج جستجو */}
                   {filteredProducts.length > 0 && (
-                    <div className="absolute h-[400px] opacity-100 flex flex-col z-50 top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full">
+                    <div className="absolute h-[400px] opacity-100 flex flex-col z-[60] top-[100%] left-[50%] -translate-x-[50%] overflow-y-auto rounded-sm w-full">
                       {filteredProducts.map((item) => {
                         return (
                           <SearchedCard
@@ -135,12 +137,10 @@ export default function Headers({ productInfo }) {
               </div>
 
               {/* ورود و ثبت نام و سبد خرید */}
+
               <div className="flex flex-row items-center order-1 sm:order-2 text-white gap-3 sm:gap-4 lg:gap-5 text-xl sm:text-sm lg:text-lg shrink-0">
                 {/* پروفایل */}
-                <Link
-                  to={"/dashboard"}
-                  className={`hover:text-gray-400 hidden ${isLogIn && "sm:flex"} duration-300 whitespace-nowrap`}
-                >
+                <Link className={`hidden ${isLogIn && "sm:flex"}`} to={"/"}>
                   <img
                     src="/icons/account_circle_28dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg"
                     alt=""
@@ -149,12 +149,8 @@ export default function Headers({ productInfo }) {
                 </Link>
 
                 {/* ورود / ثبت نام */}
-                <Link
-                  to={"/"}
-                  className={`hover:text-gray-400 hidden ${!isLogIn && "sm:flex"} duration-300 whitespace-nowrap`}
-                >
-                  ورود/ثبت نام
-                </Link>
+                <LogWindow isLogIn={isLogIn} />
+                <SignWindow />
 
                 <CartDrawer
                   cartQuantity={cartQuantity}
@@ -168,7 +164,7 @@ export default function Headers({ productInfo }) {
           </div>
 
           {/* هدر 2 */}
-          <nav className="hidden relative z-50 sm:flex flex-row items-center bg-secondary w-full text-white gap-3 sm:gap-4 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-4 text-[10px] sm:text-xs lg:text-lg">
+          <nav className="hidden relative z-0 sm:flex flex-row items-center bg-secondary w-full text-white gap-3 sm:gap-4 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-4 text-[10px] sm:text-xs lg:text-lg">
             <Link
               to={"/"}
               className="hover:text-gray-400 duration-300 flex flex-row gap-1 shrink-0 items-center"

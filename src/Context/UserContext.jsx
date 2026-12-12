@@ -14,6 +14,10 @@ export default function UserProvider({ children }) {
     parseInt(localStorage.getItem("discountTimer")),
   );
   const [isLogIn, setIsLogIn] = useState(false);
+  const [isLogWindowOpen, setIsLogWindowOpen] = useState(false);
+  const [isSignWindowOpen, setIsSignWindowOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   useEffect(() => {
     async function getProducts() {
@@ -46,6 +50,14 @@ export default function UserProvider({ children }) {
         setDiscountTimer,
         isLogIn,
         setIsLogIn,
+        isLogWindowOpen,
+        setIsLogWindowOpen,
+        isSignWindowOpen,
+        setIsSignWindowOpen,
+        password,
+        setPassword,
+        confirmPassword,
+        setConfirmPassword,
       }}
     >
       {children}

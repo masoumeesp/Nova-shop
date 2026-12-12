@@ -35,11 +35,11 @@ export default function ProductsCartPage() {
       <Headers />
 
       <main
-        className="my-15 mx-3 
+        className="my-15 mb-10 mx-3 
       lg:mx-10 lg:my-3
-       gap-5 
+       gap-7
         lg:py-5 lg:px-5 rounded-xl
-        flex flex-col lg:flex-row items-center gap-20"
+        flex flex-col lg:flex-row items-center lg:gap-20"
       >
         {/* بخش راست و محصولات */}
         <div className="flex-2 flex flex-col bg-main rounded-2xl gap-3  px-3 py-3 lg:gap-5 lg:px-5 lg:py-5">
@@ -127,6 +127,14 @@ export default function ProductsCartPage() {
                 تومان
               </p>
             </div>
+
+            <button
+              className="bg-main text-white text-xl w-full cursor-pointer hover:bg-secondary duration-300 active:bg-secondary
+             py-2 rounded-lg 
+             lg:py-3 lg:rounded-xl lg:mt-4"
+            >
+              ادامه و ثبت آدرس
+            </button>
           </div>
 
           {/* باکس کد تخفیف */}
